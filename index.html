@@ -12,11 +12,39 @@ button:hover{filter:brightness(1.08)}
 input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid #bcd2c4;border-radius:10px;font-size:15px;background:#fff;font-family:inherit}
 label{display:block;margin:12px 0 5px;font-weight:bold;font-size:14px;color:#0b4f3a}
 /* ---------- login ---------- */
-.login-page{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 14px;position:relative;overflow:hidden;
-background:radial-gradient(1100px 600px at 85% -10%,rgba(212,175,55,.35),transparent 60%),radial-gradient(900px 700px at 10% 110%,rgba(20,160,110,.45),transparent 60%),linear-gradient(160deg,#053b2a 0%,#07573c 45%,#0a6b4a 100%)}
+.login-nav{position:sticky;top:0;z-index:50;background:#f4f6f5;border-bottom:1px solid #dde5e0;display:flex;align-items:center;gap:18px;padding:8px 20px;flex-wrap:wrap}
+.login-nav .nav-brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:900;color:#07573c}
+.login-nav .nav-brand small{display:block;font-size:10.5px;letter-spacing:1.4px;color:#a07d14}
+.login-nav .nav-links{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:8px}
+.login-nav .nav-links button{background:transparent;color:#33524a;font-size:15px;padding:8px 12px;border-radius:9px}
+.login-nav .nav-links button:hover{background:#e7f1ea;color:#07573c}
+.login-nav .nav-end{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
+.btn-lang{background:#0e7a4a;color:#fff;width:38px;height:38px;border-radius:50%;padding:0;font-size:16px}
+.btn-nav-login{background:#0e7a4a;color:#fff;border-radius:11px;padding:10px 20px}
+.login-page{min-height:calc(100vh - 62px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 14px 26px;position:relative;overflow:hidden;
+background:linear-gradient(180deg,rgba(4,51,36,.55),rgba(4,51,36,.78)),radial-gradient(1100px 600px at 85% -10%,rgba(212,175,55,.35),transparent 60%),radial-gradient(900px 700px at 10% 110%,rgba(20,160,110,.45),transparent 60%),linear-gradient(160deg,#053b2a 0%,#07573c 45%,#0a6b4a 100%)}
+.login-scene{position:absolute;inset:auto 0 0 0;height:300px;pointer-events:none;opacity:.5}
 .login-page:before{content:"";position:absolute;inset:0;opacity:.10;
 background-image:repeating-linear-gradient(45deg,transparent 0 46px,rgba(212,175,55,.9) 46px 47.5px,transparent 47.5px 96px),repeating-linear-gradient(-45deg,transparent 0 46px,rgba(212,175,55,.9) 46px 47.5px,transparent 47.5px 96px)}
-.login-card{position:relative;background:rgba(255,255,255,.96);border:1px solid rgba(212,175,55,.55);border-radius:26px;box-shadow:0 24px 60px rgba(0,0,0,.35);width:100%;max-width:460px;padding:30px 28px 24px;text-align:center}
+.login-card{position:relative;background:rgba(240,248,243,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1.5px solid rgba(255,255,255,.75);border-radius:30px;box-shadow:0 24px 60px rgba(0,0,0,.4);width:100%;max-width:460px;padding:26px 28px 22px;text-align:center}
+.logo-box{background:#fff;border-radius:18px;padding:12px 10px 8px;box-shadow:0 4px 16px rgba(5,59,42,.14);margin-bottom:4px}
+.field-icon{position:relative}
+.field-icon .fi{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:17px;pointer-events:none}
+.field-icon input{padding-right:42px;background:rgba(255,255,255,.72);border-color:rgba(11,79,58,.28);border-radius:13px}
+.forgot{display:block;text-align:right;background:transparent;color:#0b6b4a;font-size:13.5px;padding:8px 2px 0;font-weight:bold}
+.help-link{display:block;width:100%;background:transparent;color:#0b6b4a;font-size:14.5px;margin-top:12px}
+.rights{margin-top:16px;font-size:12.5px;color:#5b7a6a}
+.info-sec{max-width:1080px;margin:0 auto;padding:44px 18px}
+.info-sec h2{text-align:center;color:#07573c;font-size:27px;margin:0 0 8px}
+.info-sec .sub{text-align:center;color:#5b7a6a;margin:0 0 26px;font-size:16px}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:820px){.info-grid{grid-template-columns:1fr}.login-nav .nav-links{display:none}}
+.info-card{background:#fff;border:1px solid #d5e2da;border-radius:18px;padding:24px 20px;text-align:center;box-shadow:0 2px 10px rgba(5,59,42,.07)}
+.info-card .ic{font-size:40px}
+.info-card h3{color:#07573c;margin:10px 0 6px;font-size:18px}
+.info-card p{color:#4c6659;margin:0;line-height:1.8;font-size:15px}
+.login-foot{background:#043324;color:#cfe6da;text-align:center;padding:26px 16px;line-height:2}
+.login-foot b{color:#f0d98a}
 .logo-mark{display:flex;justify-content:center;margin-bottom:6px}
 .company-name{font-size:30px;font-weight:900;color:#07573c;margin:2px 0 0;line-height:1.25}
 .company-sub{font-size:17px;font-weight:bold;color:#a07d14;margin:2px 0 0}
@@ -31,11 +59,37 @@ background-image:repeating-linear-gradient(45deg,transparent 0 46px,rgba(212,175
 .credit{position:relative;color:#dcefe4;font-size:13.5px;font-weight:bold;margin-top:18px;text-shadow:0 1px 4px rgba(0,0,0,.4)}
 .err{display:none;color:#b3261e;font-weight:bold;margin-top:12px;font-size:14.5px}
 /* ---------- app layout ---------- */
-.topbar{background:linear-gradient(135deg,#053b2a,#0a6b4a);color:#fff;padding:12px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40}
+.topbar{background:linear-gradient(135deg,#065a5e,#0a7a72);color:#fff;padding:12px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40}
 .topbar .brand{font-size:20px;font-weight:900}
 .topbar .brand small{display:block;font-size:12.5px;color:#f0d98a;font-weight:bold}
 .topbar .userbox{display:flex;gap:8px;align-items:center;font-size:14.5px}
 .btn-out{background:#c49a1f;color:#2e2403;padding:8px 14px}
+.head-icons{display:flex;gap:6px;align-items:center}
+.head-icons button{background:rgba(255,255,255,.16);color:#fff;width:38px;height:38px;border-radius:50%;padding:0;font-size:17px}
+.profile-panel{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px 14px;margin-bottom:14px;text-align:center}
+.avatar{width:74px;height:74px;border-radius:50%;margin:0 auto 8px;background:linear-gradient(160deg,#17a06b,#0a6b4a);border:3px solid #d4af37;color:#fff;font-size:32px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.profile-panel .p-name{font-size:18px;font-weight:900;color:#fff}
+.profile-panel .p-meta{font-size:13px;color:#f0d98a;font-weight:bold;margin-top:2px;line-height:1.7}
+.profile-panel .p-clock{font-size:14px;color:#dcefe4;margin-top:8px;font-weight:bold}
+.prayer{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:10px}
+.prayer div{background:rgba(255,255,255,.10);border-radius:9px;padding:6px 2px;font-size:11.5px;color:#cfe6da}
+.prayer b{display:block;color:#fff;font-size:12.5px;margin-top:2px}
+.breadcrumb{font-size:13.5px;color:#5b7a6a;margin:0 0 6px;font-weight:bold}
+.breadcrumb .sep{color:#c49a1f;margin:0 5px}
+.breadcrumb .cur{color:#07573c}
+.pager{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;border-top:1px solid #e3ece6;font-size:14px;color:#4c6659}
+.pager .pg-btns{display:flex;gap:5px;align-items:center}
+.pager button{background:#e7f1ea;color:#07573c;padding:6px 13px;font-size:13.5px;border-radius:8px}
+.pager button:disabled{opacity:.45;cursor:default}
+.pager select{width:auto;padding:6px 9px;font-size:13.5px}
+body.dark{background:#0d1f18;color:#dcefe4}
+body.dark main h2.page,body.dark .group-title,body.dark .chart h3{color:#9fd8bc}
+body.dark .card,body.dark .stat,body.dark .chart,body.dark .ann-item{background:#14302a;border-color:#1f4a3e;color:#dcefe4}
+body.dark th{background:#0a4a3a}
+body.dark td{border-bottom-color:#1f4a3e}
+body.dark input,body.dark select,body.dark textarea{background:#0d2a22;color:#eafff3;border-color:#2a5a4a}
+body.dark .btn-alt{background:#14302a;color:#9fd8bc}
+body.dark label{color:#9fd8bc}
 .btn-menu{background:rgba(255,255,255,.16);color:#fff;padding:8px 13px}
 .layout{display:flex;align-items:stretch;min-height:calc(100vh - 66px)}
 .sidebar{width:238px;flex:0 0 238px;background:#063d2b;color:#dcefe4;padding:14px 10px;transition:margin .25s}
@@ -116,7 +170,7 @@ td.name{text-align:right;font-weight:bold}
 .print-head h1{font-size:22px;margin:0;color:#07573c}
 .print-head p{margin:3px 0;font-size:15px}
 @media print{
-  .topbar,.sidebar,.toolbar,.stats,.actions,.no-print{display:none!important}
+  .topbar,.sidebar,.toolbar,.stats,.actions,.no-print,.pager,.breadcrumb{display:none!important}
   body{background:#fff}main{margin:0;max-width:none;padding:0}
   .card{box-shadow:none;border:0}
   .print-head{display:block!important}
@@ -319,11 +373,31 @@ function formDialog(title, fields, values, onSave){
     onSave(out);
   };
 }
+var tblCounter=0, tblPage={}, tblSize=10, printAll=false;
+function setTblPage(key,page){ tblPage[key]=page; renderPage(); }
+function setTblSize(v){ tblSize=(v==="all"?100000:parseInt(v,10)||10); tblPage={}; renderPage(); }
 function tableHTML(headers, rows, emptyMsg){
   if(!rows.length) return '<div class="card"><div class="empty">'+esc(emptyMsg||"مفيش بيانات لسه.")+"</div></div>";
+  var key="t"+(tblCounter++);
+  var size=printAll?rows.length:tblSize;
+  var pages=Math.max(1,Math.ceil(rows.length/size));
+  var page=Math.min(Math.max(1,tblPage[key]||1),pages);
+  var shown=rows.slice((page-1)*size,page*size);
+  var pager="";
+  if(!printAll && rows.length>10){
+    pager='<div class="pager no-print"><span>عرض '+((page-1)*size+1)+"–"+Math.min(page*size,rows.length)+" من "+rows.length+"</span>"
+      +"<span class=\"pg-btns\"><button "+(page<=1?"disabled":"")+" onclick=\"setTblPage('"+key+"',"+(page-1)+")\">السابق</button>"
+      +"<b>صفحة "+page+" من "+pages+"</b>"
+      +"<button "+(page>=pages?"disabled":"")+" onclick=\"setTblPage('"+key+"',"+(page+1)+")\">التالي</button></span>"
+      +'<span>في الصفحة: <select onchange="setTblSize(this.value)">'
+      +[10,25,50].map(function(n){return '<option value="'+n+'"'+(tblSize===n?" selected":"")+">"+n+"</option>";}).join("")
+      +'<option value="all"'+(tblSize>1000?" selected":"")+'>الكل</option></select></span></div>';
+  }
   return '<div class="card"><table><thead><tr>'+headers.map(function(h){return "<th>"+esc(h)+"</th>";}).join("")
-    +"</tr></thead><tbody>"+rows.join("")+"</tbody></table></div>";
+    +"</tr></thead><tbody>"+shown.join("")+"</tbody></table>"+pager+"</div>";
 }
+window.addEventListener("beforeprint",function(){ if(session && session.type==="employee"){ printAll=true; renderPage(); } });
+window.addEventListener("afterprint",function(){ if(printAll){ printAll=false; renderPage(); } });
 function actBtns(kind,id,extra){
   return '<td><div class="actions">'+(extra||"")
     +'<button class="b-edit" onclick="editItem(\''+kind+"','"+id+'\')">تعديل</button>'
@@ -343,29 +417,74 @@ function logoSVG(){
     +'<circle cx="60" cy="52" r="15" fill="#f7ecd0" stroke="#c49a1f" stroke-width="3"/>'
     +'<path d="M10 80 Q60 64 110 80 Q60 92 10 80Z" fill="#c49a1f"/></svg>';
 }
+function sceneSVG(){
+  return '<svg class="login-scene" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'
+    +'<path d="M0 300 L0 230 L180 170 L360 225 L560 150 L760 220 L960 160 L1160 225 L1330 180 L1440 220 L1440 300Z" fill="rgba(255,255,255,.10)"/>'
+    +'<g fill="rgba(4,40,28,.85)"><rect x="640" y="150" width="160" height="150"/><rect x="640" y="150" width="160" height="26" fill="#c49a1f"/></g>'
+    +'<g fill="rgba(255,255,255,.85)"><rect x="600" y="110" width="14" height="190"/><rect x="826" y="110" width="14" height="190"/></g>'
+    +'<g fill="#c49a1f"><circle cx="607" cy="100" r="12"/><circle cx="833" cy="100" r="12"/></g>'
+    +'<path d="M0 300 L0 268 Q360 232 720 262 T1440 258 L1440 300Z" fill="rgba(212,175,55,.20)"/></svg>';
+}
+function navInfo(kind){
+  var texts={
+    services:["خدماتنا","إدارة بيانات الحجاج، السكن بمنى وعرفة، الحافلات والتفويج، الرسائل النصية والواتساب، الرحلات، والتنبيهات — كل ده من مكان واحد."],
+    about:["عن المنصة","منصة «رحلة الحج» لخدمة شركات وحملات حجاج الداخل: تنظيم الحجاج والمخيمات والحافلات والتفويج والتقارير برؤية رقمية."],
+    contact:["اتصل بنا","للتواصل مع إدارة الشركة، كلم مكتب الشركة أو مشرف مجموعتك، وهنرد عليك في أسرع وقت."],
+    register:["تسجيل موظف","حسابات الموظفين بيتم إنشاؤها من إدارة الشركة من داخل التطبيق (الإعدادات ← الموظفون والمستخدمون). لو انت موظف ولسه معندكش حساب، اطلب من الإدارة تعملك حساب."],
+    forgot:["نسيت كلمة المرور؟","كلم إدارة الشركة وهي تعيد تعيين كلمة المرور من داخل التطبيق."],
+    help:["مساعدة في تسجيل الحاج","ادخل برقم الهوية أو الإقامة المسجل عند الشركة. لو الرقم مش شغال، اتأكد إنه نفس الرقم اللي سجلت بيه أو كلم مشرف مجموعتك."]
+  };
+  var t=texts[kind]; if(!t) return;
+  openDialog("<h2>"+esc(t[0])+'</h2><p style="line-height:1.9;font-size:15.5px">'+esc(t[1])+'</p>'
+    +'<div class="row"><button class="btn-save" onclick="closeDialog()">تمام</button></div>');
+}
+function scrollToId(id){ var el=document.getElementById(id); if(el) el.scrollIntoView({behavior:"smooth"}); }
 function renderLogin(errMsg){
   var isEmp = loginMode==="employee";
   document.getElementById("app").innerHTML =
-    '<div class="login-page"><div class="login-card">'
-    +'<div class="logo-mark">'+logoSVG()+"</div>"
+    '<div class="login-nav"><div class="nav-brand">'+logoSVG().replace('width="86" height="64"','width="52" height="39"')
+    +'<span>رحلة الحج<small>HAJJ JOURNEY</small></span></div>'
+    +'<div class="nav-links">'
+    +'<button onclick="window.scrollTo({top:0,behavior:\'smooth\'})">الرئيسية</button>'
+    +'<button onclick="scrollToId(\'infoServices\')">خدماتنا</button>'
+    +'<button onclick="scrollToId(\'infoAbout\')">عن المنصة</button>'
+    +'<button onclick="scrollToId(\'infoContact\')">اتصل بنا</button>'
+    +'<button onclick="navInfo(\'register\')">تسجيل موظف</button></div>'
+    +'<div class="nav-end"><button class="btn-lang" title="العربية" onclick="toast(\'الواجهة بالعربية\')">🌐</button>'
+    +'<button class="btn-nav-login" onclick="scrollToId(\'loginTop\');var f=document.querySelector(\'.login-card input\');if(f)f.focus()">تسجيل الدخول</button></div></div>'
+    +'<div class="login-page" id="loginTop">'+sceneSVG()+'<div class="login-card">'
+    +'<div class="logo-box"><div class="logo-mark">'+logoSVG()+"</div>"
     +'<div class="company-name">رحلة الحج</div>'
     +'<div class="company-sub">'+esc(state.company.name)+" — "+esc(state.company.sub)+"</div>"
-    +'<div class="company-en">HAJJ JOURNEY</div>'
+    +'<div class="company-en">HAJJ JOURNEY</div></div>'
     +'<div class="switch">'
     +'<button class="'+(isEmp?"":"active")+'" onclick="setLoginMode(\'hajj\')">🕌 دخول حاج</button>'
     +'<button class="'+(isEmp?"active":"")+'" onclick="setLoginMode(\'employee\')">🪪 دخول موظف</button>'
     +"</div>"
     +(isEmp
       ? '<div class="portal-title">بوابة الموظفين</div>'
-        +'<label>البريد الإلكتروني</label><input id="liEmail" type="email" autocomplete="username">'
-        +'<label>كلمة المرور</label><input id="liPass" type="password" autocomplete="current-password">'
-        +'<button class="btn-gold" onclick="doEmployeeLogin()">دخول الموظف</button>'
+        +'<label>البريد الإلكتروني</label><div class="field-icon"><span class="fi">✉️</span><input id="liEmail" type="email" autocomplete="username"></div>'
+        +'<label>كلمة المرور</label><div class="field-icon"><span class="fi">🔒</span><input id="liPass" type="password" autocomplete="current-password"></div>'
+        +'<button class="forgot" onclick="navInfo(\'forgot\')">نسيت كلمة المرور؟</button>'
+        +'<button class="btn-gold" onclick="doEmployeeLogin()">➜ دخول الموظف</button>'
         +'<div class="demo-note">نسخة تجريبية — دخول الأدمن: admin@durrat.sa / كلمة المرور: 1234<br>وتقدر تغيرها من داخل التطبيق بعد الدخول.</div>'
       : '<div class="portal-title">بوابة ضيوف الرحمن</div>'
-        +'<label>رقم الهوية / الإقامة</label><input id="liId" type="text" inputmode="numeric" autocomplete="off">'
-        +'<button class="btn-gold" onclick="doHajjLogin()">دخول الحاج</button>')
+        +'<label>رقم الهوية / الإقامة</label><div class="field-icon"><span class="fi">🪪</span><input id="liId" type="text" inputmode="numeric" autocomplete="off"></div>'
+        +'<button class="btn-gold" onclick="doHajjLogin()">➜ دخول الحاج</button>'
+        +'<button class="help-link" onclick="navInfo(\'help\')">مساعدة في تسجيل الحاج</button>')
     +'<div class="err" id="liErr"'+(errMsg?' style="display:block"':"")+">"+esc(errMsg||"")+"</div>"
-    +'</div><div class="credit">برمجة / صابر حميده</div></div>';
+    +'<div class="rights">© '+new Date().getFullYear()+' رحلة الحج. جميع الحقوق محفوظة.</div>'
+    +'</div><div class="credit">برمجة / صابر حميده</div></div>'
+    +'<div class="info-sec" id="infoServices"><h2>خدماتنا النوعية</h2><p class="sub">منظومة تقنية متكاملة لخدمة ضيوف الرحمن</p><div class="info-grid">'
+    +'<div class="info-card"><div class="ic">🚌</div><h3>إدارة الخدمات اللوجستية</h3><p>تنظيم النقل والتسكين بمنى وعرفة والحافلات والرحلات من لوحة تحكم واحدة.</p></div>'
+    +'<div class="info-card"><div class="ic">🧕</div><h3>إدارة ضيوف الرحمن</h3><p>بيانات الحجاج والمجموعات والمشرفين ونقاط التجمع والتفويج والتنبيهات.</p></div>'
+    +'<div class="info-card"><div class="ic">🕌</div><h3>خدمة الحاج</h3><p>الحاج يدخل برقم هويته ويشوف مخيمه وحافلته ومشرفه ومواعيد التفويج والتنبيهات.</p></div>'
+    +"</div></div>"
+    +'<div class="info-sec" id="infoAbout" style="padding-top:0"><h2>عن المنصة</h2><p class="sub">رحلة المشاعر برؤية رقمية — نصحبكم في منصة «رحلة الحج» لنضمن طمأنينة النفس ويسر المناسك لحجاج بيت الله الحرام.</p></div>'
+    +'<div class="login-foot" id="infoContact"><b>رحلة الحج</b> — '+esc(state.company.name)+"<br>"
+    +"نسعى لإعادة تعريف خدمات حجاج بيت الله الحرام من خلال حلول تقنية ذكية.<br>"
+    +"© "+new Date().getFullYear()+" رحلة الحج — جميع الحقوق محفوظة · صنع بكل حب لخدمة ضيوف الرحمن<br>"
+    +'<span class="credit" style="margin-top:4px;display:inline-block">برمجة / صابر حميده</span></div>';
   var first=document.querySelector(".login-card input");
   if(first){ first.focus(); }
   document.querySelectorAll(".login-card input").forEach(function(inp){
@@ -420,13 +539,28 @@ function renderApp(){
           return '<button class="'+(open&&curSub===s[0]?"active":"")+'" onclick="goSub(\''+sec.id+"','"+s[0]+'\')">'+s[1]+"</button>";
         }).join("")+"</div></div>";
   }).join("");
+  var now=new Date();
+  var clock=now.toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"});
+  /* مواقيت صلاة تقريبية لمكة المكرمة — قيم ثابتة للعرض، تتعدل مع الموسم */
+  var prayers=[["الفجر","5:32"],["الشروق","6:51"],["الظهر","12:21"],["العصر","3:42"],["المغرب","5:51"],["العشاء","7:21"]];
+  var profile='<div class="profile-panel"><div class="avatar">'+esc((session.name||"؟").trim().charAt(0))+"</div>"
+    +'<div class="p-name">'+esc(session.name)+"</div>"
+    +'<div class="p-meta">'+esc(state.company.name)+"<br>"+esc(session.role)+" — موسم "+esc(state.company.season)+"</div>"
+    +'<div class="p-clock">🕐 '+clock+" · مكة المكرمة ☀️ 38°</div>"
+    +'<div class="prayer">'+prayers.slice(0,5).map(function(x){return "<div>"+x[0]+"<b>"+x[1]+"</b></div>";}).join("")+"</div>"
+    +'<div style="font-size:11px;color:#9fc4b2;margin-top:6px">مواقيت تقريبية لمكة المكرمة</div></div>';
   document.getElementById("app").innerHTML =
     '<div class="topbar"><div style="display:flex;gap:10px;align-items:center">'
     +'<button class="btn-menu no-print" onclick="toggleSidebar()">☰</button>'
     +'<div class="brand">رحلة الحج<small>'+esc(state.company.name)+" — موسم "+esc(state.company.season)+"</small></div></div>"
+    +'<div class="head-icons no-print">'
+    +'<button title="اللغة" onclick="toast(\'الواجهة بالعربية\')">🌐</button>'
+    +'<button title="الوضع الليلي" onclick="document.body.classList.toggle(\'dark\')">🌙</button>'
+    +'<button title="الإشعارات" onclick="goSub(\'sms\',\'ann\')">🔔</button>'
+    +'<button title="الموقع" onclick="toast(\'المشاعر المقدسة — مكة المكرمة\')">📍</button></div>'
     +'<div class="userbox no-print"><span>'+esc(session.name)+" ("+esc(session.role)+')</span>'
     +'<button class="btn-out" onclick="logout()">تسجيل خروج</button></div></div>'
-    +'<div class="layout"><aside class="sidebar no-print'+(sidebarOpen?"":" closed")+'" id="sidebar">'+nav
+    +'<div class="layout"><aside class="sidebar no-print'+(sidebarOpen?"":" closed")+'" id="sidebar">'+profile+nav
     +'<div class="sec"><button class="sec-btn" onclick="logout()"><span>🚪 تسجيل خروج</span></button></div>'
     +'</aside><main id="main"></main></div>';
   renderPage();
@@ -437,10 +571,21 @@ function goSection(id){
   curSec=id; curSub=sec.subs[0][0]; searchText=""; reportState=null; renderApp();
 }
 function goSub(sec,sub){ curSec=sec; curSub=sub; searchText=""; reportState=null; renderApp(); }
-function pageTitle(t){ return '<h2 class="page">'+esc(t)+"</h2>"
+function breadcrumbHTML(){
+  var sec=SECTIONS.find(function(x){return x.id===curSec;});
+  var sub=sec?sec.subs.find(function(x){return x[0]===curSub;}):null;
+  var parts=["الرئيسية"];
+  if(sec && sec.id!=="home") parts.push(sec.title);
+  if(sub) parts.push(sub[1]);
+  return '<div class="breadcrumb no-print">'+parts.map(function(x,i){
+    return i===parts.length-1?'<span class="cur">'+esc(x)+"</span>":esc(x);
+  }).join('<span class="sep">/</span>')+"</div>";
+}
+function pageTitle(t){ return breadcrumbHTML()+'<h2 class="page">'+esc(t)+"</h2>"
   +'<div class="print-head"><h1>'+esc(state.company.name)+" — "+esc(state.company.sub)+"</h1><p>"+esc(t)+" — "+today()+"</p></div>"; }
 function renderPage(){
   var m=document.getElementById("main"); if(!m) return;
+  tblCounter=0;
   var fn = PAGES[curSub] || PAGES.dash;
   m.innerHTML = fn();
   if(PAGE_INIT[curSub]) PAGE_INIT[curSub]();
@@ -731,8 +876,8 @@ Object.keys(LISTS).forEach(function(pageId){
     var list=state[cfg.key];
     return pageTitle(cfg.title)
       +'<div class="toolbar no-print"><button class="btn-add" onclick="addItem(\''+pageId+'\')">➕ إضافة</button>'
-      +'<button class="btn-alt" onclick="exportList(\''+pageId+'\')">📊 تصدير Excel</button>'
-      +'<button class="btn-alt" onclick="window.print()">🖨️ طباعة</button></div>'
+      +'<button class="btn-alt" onclick="exportList(\''+pageId+'\')">EXCEL</button>'
+      +'<button class="btn-alt" onclick="window.print()">PDF</button></div>'
       +tableHTML(["م"].concat(cfg.cols).concat(["إجراءات"]),
         list.map(function(item,i){
           return "<tr><td>"+(i+1)+"</td>"+cfg.row(item).map(function(v,j){
