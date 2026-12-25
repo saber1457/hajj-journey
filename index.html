@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رحلة الحج — لخدمات حجاج الداخل</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+body{margin:0;color:#123528;background:#e9f2ec}
+button{font-family:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 16px;font-size:15px;font-weight:bold}
+button:hover{filter:brightness(1.08)}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid #bcd2c4;border-radius:10px;font-size:15px;background:#fff;font-family:inherit}
+label{display:block;margin:12px 0 5px;font-weight:bold;font-size:14px;color:#0b4f3a}
+/* ---------- login ---------- */
+.login-page{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 14px;position:relative;overflow:hidden;
+background:radial-gradient(1100px 600px at 85% -10%,rgba(212,175,55,.35),transparent 60%),radial-gradient(900px 700px at 10% 110%,rgba(20,160,110,.45),transparent 60%),linear-gradient(160deg,#053b2a 0%,#07573c 45%,#0a6b4a 100%)}
+.login-page:before{content:"";position:absolute;inset:0;opacity:.10;
+background-image:repeating-linear-gradient(45deg,transparent 0 46px,rgba(212,175,55,.9) 46px 47.5px,transparent 47.5px 96px),repeating-linear-gradient(-45deg,transparent 0 46px,rgba(212,175,55,.9) 46px 47.5px,transparent 47.5px 96px)}
+.login-card{position:relative;background:rgba(255,255,255,.96);border:1px solid rgba(212,175,55,.55);border-radius:26px;box-shadow:0 24px 60px rgba(0,0,0,.35);width:100%;max-width:460px;padding:30px 28px 24px;text-align:center}
+.logo-mark{display:flex;justify-content:center;margin-bottom:6px}
+.company-name{font-size:30px;font-weight:900;color:#07573c;margin:2px 0 0;line-height:1.25}
+.company-sub{font-size:17px;font-weight:bold;color:#a07d14;margin:2px 0 0}
+.company-en{font-size:11.5px;letter-spacing:1.6px;color:#5b7a6a;margin:6px 0 0;font-weight:bold}
+.switch{display:flex;background:#0a3d2c;border-radius:16px;padding:5px;margin:22px 0 6px;gap:5px}
+.switch button{flex:1;background:transparent;color:#cfe6da;border-radius:12px;padding:12px 8px;font-size:16px}
+.switch button.active{background:linear-gradient(180deg,#17a06b,#0e7a4a);color:#fff;box-shadow:0 4px 14px rgba(14,122,74,.45)}
+.portal-title{font-size:20px;font-weight:900;color:#07573c;margin:16px 0 2px}
+.login-card label{text-align:right}
+.btn-gold{width:100%;margin-top:20px;background:linear-gradient(180deg,#e3bc45,#c49a1f);color:#2e2403;font-size:17px;padding:14px;border-radius:14px;box-shadow:0 8px 20px rgba(196,154,31,.4)}
+.demo-note{margin-top:14px;font-size:12.5px;color:#7a8a80;background:#f3f7f4;border:1px dashed #c4d6cb;border-radius:10px;padding:8px 10px;line-height:1.7}
+.credit{position:relative;color:#dcefe4;font-size:13.5px;font-weight:bold;margin-top:18px;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+.err{display:none;color:#b3261e;font-weight:bold;margin-top:12px;font-size:14.5px}
+/* ---------- app layout ---------- */
+.topbar{background:linear-gradient(135deg,#053b2a,#0a6b4a);color:#fff;padding:12px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40}
+.topbar .brand{font-size:20px;font-weight:900}
+.topbar .brand small{display:block;font-size:12.5px;color:#f0d98a;font-weight:bold}
+.topbar .userbox{display:flex;gap:8px;align-items:center;font-size:14.5px}
+.btn-out{background:#c49a1f;color:#2e2403;padding:8px 14px}
+.btn-menu{background:rgba(255,255,255,.16);color:#fff;padding:8px 13px}
+.layout{display:flex;align-items:stretch;min-height:calc(100vh - 66px)}
+.sidebar{width:238px;flex:0 0 238px;background:#063d2b;color:#dcefe4;padding:14px 10px;transition:margin .25s}
+.sidebar.closed{margin-right:-248px}
+.sidebar .sec{margin-bottom:4px}
+.sidebar .sec-btn{width:100%;text-align:right;background:transparent;color:#fff;font-size:15.5px;padding:11px 12px;border-radius:10px;display:flex;justify-content:space-between;align-items:center}
+.sidebar .sec-btn:hover{background:rgba(255,255,255,.10)}
+.sidebar .sec-btn.active{background:linear-gradient(180deg,#17a06b,#0e7a4a)}
+.sidebar .subs{display:none;padding:2px 8px 8px}
+.sidebar .sec.open .subs{display:block}
+.sidebar .subs button{display:block;width:100%;text-align:right;background:transparent;color:#cfe6da;font-size:14px;font-weight:normal;padding:8px 12px;border-radius:8px}
+.sidebar .subs button:hover{background:rgba(255,255,255,.10);color:#fff}
+.sidebar .subs button.active{background:rgba(212,175,55,.28);color:#fff;font-weight:bold}
+main{flex:1;min-width:0;padding:16px 16px 44px;max-width:1280px;margin:0 auto;width:100%}
+main h2.page{margin:2px 0 14px;font-size:22px;color:#07573c}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.stat{background:#fff;border:1px solid #d5e2da;border-radius:14px;padding:13px 18px;font-size:14.5px;box-shadow:0 1px 4px rgba(0,0,0,.06);min-width:128px}
+.stat b{font-size:24px;color:#07573c;display:block}
+.stat .gold{color:#a07d14}
+.group-title{font-size:17px;font-weight:900;color:#07573c;margin:18px 0 9px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.toolbar .search{flex:1;min-width:190px;width:auto}
+.toolbar select{width:auto;min-width:140px}
+.btn-add{background:#0e7a4a;color:#fff}
+.btn-alt{background:#fff;color:#07573c;border:2px solid #0e7a4a}
+.btn-gold2{background:#c49a1f;color:#2e2403}
+.card{background:#fff;border-radius:14px;box-shadow:0 1px 5px rgba(0,0,0,.09);overflow-x:auto;border:1px solid #d5e2da;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;min-width:760px;font-size:14.5px}
+th{background:#07573c;color:#fff;padding:11px 8px;white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid #e3ece6;text-align:center;vertical-align:middle}
+td.name{text-align:right;font-weight:bold}
+.actions{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+.actions button{padding:6px 11px;font-size:13px;border-radius:8px}
+.b-edit{background:#1d6f42;color:#fff}.b-del{background:#c0392b;color:#fff}.b-view{background:#33526b;color:#fff}
+.empty{padding:32px;text-align:center;color:#5b7a6a;font-size:16px}
+.badge{display:inline-block;border-radius:8px;padding:2px 10px;font-size:12.5px;font-weight:bold;background:#e7f1ea;color:#07573c}
+.badge.warn{background:#fff4e0;color:#c2410c}.badge.bad{background:#fdecec;color:#b3261e}.badge.gold{background:#f7ecd0;color:#8a6d10}
+.ann-item{background:#fff;border:1px solid #d5e2da;border-right:6px solid #c49a1f;border-radius:12px;padding:14px 16px;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ann-item .date{font-size:12.5px;color:#7a8a80;margin-top:4px}
+/* charts */
+.chart{background:#fff;border:1px solid #d5e2da;border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.chart h3{margin:0 0 12px;color:#07573c;font-size:16.5px}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:14px}
+.bar-row .lbl{width:130px;flex:0 0 130px;text-align:left;font-weight:bold;color:#0b4f3a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-track{flex:1;background:#e7f1ea;border-radius:8px;height:22px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,#0e7a4a,#17a06b);border-radius:8px;min-width:2px}
+.bar-fill.gold{background:linear-gradient(90deg,#c49a1f,#e3bc45)}
+.bar-row .val{width:52px;flex:0 0 52px;font-weight:900;color:#07573c}
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:900px){.charts-grid{grid-template-columns:1fr}.sidebar{position:fixed;top:0;right:0;bottom:0;z-index:55;overflow-y:auto;box-shadow:-8px 0 30px rgba(0,0,0,.3)}}
+/* hajj card */
+.hajj-wrap{max-width:600px;margin:26px auto;padding:0 12px 44px}
+.hajj-card{background:#fff;border-radius:22px;box-shadow:0 14px 40px rgba(5,59,42,.22);overflow:hidden;border:1px solid #d5e2da}
+.hajj-head{background:linear-gradient(160deg,#053b2a,#0a6b4a);color:#fff;text-align:center;padding:24px 18px 18px}
+.hajj-head .hello{font-size:15px;color:#f0d98a;font-weight:bold}
+.hajj-head h1{margin:4px 0 0;font-size:27px}
+.hajj-body{padding:18px 22px 22px}
+.info-row{display:flex;justify-content:space-between;gap:14px;padding:11px 2px;border-bottom:1px solid #e8f0eb;font-size:16px}
+.info-row .k{color:#5b7a6a;font-weight:bold;white-space:nowrap}
+.info-row .v{font-weight:900;color:#07573c;text-align:left}
+.hajj-ann{margin-top:20px}
+.hajj-ann h2{font-size:18px;color:#07573c;margin:0 0 10px}
+/* modal + toast */
+.overlay{position:fixed;inset:0;background:rgba(6,35,25,.58);display:none;align-items:center;justify-content:center;z-index:60;padding:14px}
+.overlay.open{display:flex}
+.dialog{background:#fff;border-radius:18px;padding:22px;width:100%;max-width:560px;max-height:92vh;overflow-y:auto}
+.dialog.wide{max-width:820px}
+.dialog h2{margin:0 0 8px;font-size:20px;color:#07573c}
+.dialog .row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.dialog .row button{flex:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.btn-save{background:#0e7a4a;color:#fff}
+.btn-cancel{background:#eef3f0;color:#07573c}
+.btn-danger{background:#c0392b;color:#fff}
+.toast{position:fixed;bottom:24px;right:50%;transform:translateX(50%);background:#053b2a;color:#fff;padding:13px 24px;border-radius:13px;font-size:15.5px;font-weight:bold;display:none;z-index:99;box-shadow:0 10px 26px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+.print-head{display:none;text-align:center;margin-bottom:14px}
+.print-head h1{font-size:22px;margin:0;color:#07573c}
+.print-head p{margin:3px 0;font-size:15px}
+@media print{
+  .topbar,.sidebar,.toolbar,.stats,.actions,.no-print{display:none!important}
+  body{background:#fff}main{margin:0;max-width:none;padding:0}
+  .card{box-shadow:none;border:0}
+  .print-head{display:block!important}
+  table{min-width:0;font-size:12.5px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="overlay" id="overlay"><div class="dialog" id="dialog"></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="filePicker" style="display:none">
+
+<script>
+"use strict";
+var KEY = "durratMashariqV1";
+var SESSION_KEY = "durratMashariqSession";
+
+/*PURE-START*/
+function normDigits(s){
+  return String(s==null?"":s).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);})
+    .replace(/[۰-۹]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d);}).replace(/[\s-]/g,"").trim();
+}
+function isDuplicateId(pilgrims, idNumber, exceptId){
+  var n = normDigits(idNumber);
+  if(!n) return false;
+  return pilgrims.some(function(p){ return !p.deleted && p.id!==exceptId && normDigits(p.idNumber)===n; });
+}
+function capacityOk(capacity, currentCount, adding){
+  capacity = Number(capacity)||0; currentCount = Number(currentCount)||0; adding = Number(adding==null?1:adding)||0;
+  if(capacity<=0) return true;
+  return currentCount + adding <= capacity;
+}
+function reportFilter(pilgrims, type, arg){
+  var list = pilgrims.filter(function(p){ return !p.deleted; });
+  switch(type){
+    case "all": return list;
+    case "noBus": return list.filter(function(p){ return !p.busId; });
+    case "noMina": return list.filter(function(p){ return !p.minaCampId; });
+    case "noArafa": return list.filter(function(p){ return !p.arafaCampId; });
+    case "noTrip": return list.filter(function(p){ return !p.tripId; });
+    case "supervisor": return list.filter(function(p){ return p.supervisor===arg; });
+    case "alpha": return list.slice().sort(function(a,b){ return String(a.name).localeCompare(String(b.name),"ar"); });
+    case "men": return list.filter(function(p){ return p.gender==="ذكر"; });
+    case "women": return list.filter(function(p){ return p.gender==="أنثى"; });
+    default: return list;
+  }
+}
+function parseCSV(text){
+  var rows=[], row=[], cell="", inQ=false, i, c;
+  text = String(text||"").replace(/^﻿/,"");
+  for(i=0;i<text.length;i++){
+    c = text[i];
+    if(inQ){
+      if(c==='"'){ if(text[i+1]==='"'){ cell+='"'; i++; } else inQ=false; }
+      else cell+=c;
+    } else if(c==='"') inQ=true;
+    else if(c===","){ row.push(cell); cell=""; }
+    else if(c==="\n"||c==="\r"){
+      if(c==="\r" && text[i+1]==="\n") i++;
+      row.push(cell); cell="";
+      if(row.some(function(x){return String(x).trim()!=="";})) rows.push(row);
+      row=[];
+    } else cell+=c;
+  }
+  row.push(cell);
+  if(row.some(function(x){return String(x).trim()!=="";})) rows.push(row);
+  return rows;
+}
+function channelOf(x){ return x && x.channel==="sms" ? "sms" : "whatsapp"; }
+function templatesFor(list, ch){ return (list||[]).filter(function(t){ return channelOf(t)===ch; }); }
+function logFor(list, ch){ return (list||[]).filter(function(m){ return channelOf(m)===ch; }); }
+function smsInfo(text){
+  text = String(text||"");
+  var unicode = /[^\x00-\x7F]/.test(text);
+  var len = text.length, parts;
+  if(len===0) parts = 0;
+  else if(unicode) parts = len<=70 ? 1 : Math.ceil(len/67);
+  else parts = len<=160 ? 1 : Math.ceil(len/153);
+  return {chars:len, unicode:unicode, parts:parts, limit:unicode?70:160};
+}
+/*PURE-END*/
+
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
+function defaultState(){
+  return {
+    company:{name:"شركة درة مشارق", sub:"لخدمات حجاج الداخل", season:"1448هـ"},
+    admin:{email:"admin@durrat.sa", pass:"1234"},
+    employees:[], pilgrims:[], cities:[], points:[], supGroups:[], guideGroups:[],
+    minaCamps:[], arafaCamps:[], arafaHalls:[], buses:[],
+    announcements:[], templates:[], msgLog:[],
+    noteTypes:["صحية","إدارية","سكن","نقل","أخرى"], pilgrimNotes:[],
+    bags:[], bagLocations:[], surveys:[], trips:[], tawfeej:[], lost:[]
+  };
+}
+function migrate(old){
+  var s = defaultState();
+  if(!old || typeof old!=="object") return s;
+  Object.keys(s).forEach(function(k){ if(old[k]!=null) s[k]=old[k]; });
+  if(old.company && typeof old.company==="object") s.company = Object.assign(s.company, old.company);
+  if(s.company.name==="رحلة الحج") s.company.name="شركة درة مشارق";
+  s.pilgrims = (s.pilgrims||[]).map(function(p){
+    p = Object.assign({bookingNo:"",city:"",nationality:"",gender:"",status:"مؤكد",bookingType:"رئيسي",
+      companionId:"",companionName:"",supervisor:"",guide:"",minaCampId:"",arafaCampId:"",busId:"",
+      tripId:"",point:"",notes:"",deleted:false}, p);
+    if(p.camp && !p.minaCampId && p.camp==="منى") p.notes = (p.notes?p.notes+" — ":"")+"مخيم سابق: منى";
+    return p;
+  });
+  s.employees = (s.employees||[]).map(function(e){ return Object.assign({role:"موظف"},e); });
+  s.templates = (s.templates||[]).map(function(t){ if(!t.channel) t.channel="whatsapp"; return t; });
+  s.msgLog = (s.msgLog||[]).map(function(m){ if(!m.channel) m.channel="whatsapp"; return m; });
+  return s;
+}
+var state = load();
+function load(){
+  try{ var raw=localStorage.getItem(KEY); return migrate(raw?JSON.parse(raw):null); }
+  catch(e){ return defaultState(); }
+}
+function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function today(){ var d=new Date(); return d.getFullYear()+"/"+String(d.getMonth()+1).padStart(2,"0")+"/"+String(d.getDate()).padStart(2,"0"); }
+function toast(msg){ var t=document.getElementById("toast"); t.textContent=msg; t.style.display="block"; clearTimeout(t._h); t._h=setTimeout(function(){t.style.display="none";},3000); }
+function byId(list,id){ return (list||[]).find(function(x){return x.id===id;}); }
+function activePilgrims(){ return state.pilgrims.filter(function(p){return !p.deleted;}); }
+function visiblePilgrims(){
+  var list = activePilgrims();
+  if(session && session.role==="مشرف") list = list.filter(function(p){ return p.supervisor===session.name; });
+  return list;
+}
+function campName(list,id){ var c=byId(list,id); return c ? ((c.number?c.number+" — ":"")+c.name) : ""; }
+function busName(id){ var b=byId(state.buses,id); return b ? ("حافلة "+b.number+(b.plate?" ("+b.plate+")":"")) : ""; }
+function tripName(id){ var t=byId(state.trips,id); return t ? t.name : ""; }
+function download(name, content, type){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([content],{type:type||"text/plain;charset=utf-8"}));
+  a.download=name; a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},600);
+}
+function csvCell(v){ v=String(v==null?"":v); return /[",\n]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; }
+function exportCSV(name, headers, rows){
+  var lines=[headers.map(csvCell).join(",")].concat(rows.map(function(r){return r.map(csvCell).join(",");}));
+  download(name+"-"+today().replace(/\//g,"-")+".csv","﻿"+lines.join("\r\n"),"text/csv;charset=utf-8");
+  toast("اتصدر ملف Excel.");
+}
+function pickFile(accept, cb){
+  var inp=document.getElementById("filePicker");
+  inp.accept=accept; inp.value="";
+  inp.onchange=function(){ var f=inp.files[0]; if(f) cb(f); };
+  inp.click();
+}
+function readFile(f, cb){ var r=new FileReader(); r.onload=function(){cb(String(r.result||""));}; r.readAsText(f); }
+
+/* ---------- modal ---------- */
+function openDialog(html, wide){
+  var d=document.getElementById("dialog");
+  d.className="dialog"+(wide?" wide":"");
+  d.innerHTML=html;
+  document.getElementById("overlay").classList.add("open");
+}
+function closeDialog(){ document.getElementById("overlay").classList.remove("open"); }
+document.getElementById("overlay").addEventListener("click",function(e){ if(e.target===this) closeDialog(); });
+function confirmDialog(title, body, btnLabel, onYes){
+  openDialog("<h2>"+esc(title)+"</h2><p>"+body+"</p>"
+    +'<div class="row"><button class="btn-danger" id="cfYes">'+esc(btnLabel)+'</button>'
+    +'<button class="btn-cancel" onclick="closeDialog()">رجوع</button></div>');
+  document.getElementById("cfYes").onclick=function(){ closeDialog(); onYes(); };
+}
+/* generic form: fields [{k,label,type:text|number|date|time|select|textarea,options:[{v,t}]|[],required,ph}] */
+function formDialog(title, fields, values, onSave){
+  values = values||{};
+  var html="<h2>"+esc(title)+"</h2><div class='grid2'>";
+  fields.forEach(function(f){
+    html+="<div><label>"+esc(f.label)+(f.required?" *":"")+"</label>";
+    var v = values[f.k]==null?"":values[f.k];
+    if(f.type==="select"){
+      html+='<select id="ff_'+f.k+'"><option value="">— اختر —</option>'
+        + (f.options||[]).map(function(o){
+            var ov = typeof o==="object"?o.v:o, ot = typeof o==="object"?o.t:o;
+            return '<option value="'+esc(ov)+'"'+(String(ov)===String(v)?" selected":"")+'>'+esc(ot)+"</option>";
+          }).join("")+"</select>";
+    } else if(f.type==="textarea"){
+      html+='<textarea id="ff_'+f.k+'" rows="3" placeholder="'+esc(f.ph||"")+'">'+esc(v)+"</textarea>";
+    } else {
+      html+='<input id="ff_'+f.k+'" type="'+(f.type||"text")+'" value="'+esc(v)+'" placeholder="'+esc(f.ph||"")+'">';
+    }
+    html+="</div>";
+  });
+  html+='</div><div class="err" id="ffErr"></div>'
+    +'<div class="row"><button class="btn-save" id="ffSave">حفظ</button>'
+    +'<button class="btn-cancel" onclick="closeDialog()">رجوع</button></div>';
+  openDialog(html, fields.length>6);
+  document.getElementById("ffSave").onclick=function(){
+    var out={}, err="";
+    fields.forEach(function(f){
+      var el=document.getElementById("ff_"+f.k);
+      out[f.k]=el?el.value.trim():"";
+      if(f.required && !out[f.k] && !err) err="املا خانة «"+f.label+"».";
+    });
+    if(err){ var e=document.getElementById("ffErr"); e.textContent=err; e.style.display="block"; return; }
+    onSave(out);
+  };
+}
+function tableHTML(headers, rows, emptyMsg){
+  if(!rows.length) return '<div class="card"><div class="empty">'+esc(emptyMsg||"مفيش بيانات لسه.")+"</div></div>";
+  return '<div class="card"><table><thead><tr>'+headers.map(function(h){return "<th>"+esc(h)+"</th>";}).join("")
+    +"</tr></thead><tbody>"+rows.join("")+"</tbody></table></div>";
+}
+function actBtns(kind,id,extra){
+  return '<td><div class="actions">'+(extra||"")
+    +'<button class="b-edit" onclick="editItem(\''+kind+"','"+id+'\')">تعديل</button>'
+    +'<button class="b-del" onclick="delItem(\''+kind+"','"+id+'\')">حذف</button></div></td>';
+}
+
+/* ---------- session / login ---------- */
+var session = null;
+try{ session = JSON.parse(sessionStorage.getItem(SESSION_KEY)||"null"); }catch(e){ session=null; }
+var loginMode = "employee";
+function logoSVG(){
+  return '<svg width="86" height="64" viewBox="0 0 120 90" aria-hidden="true">'
+    +'<g stroke="#c49a1f" stroke-width="3" stroke-linecap="round">'
+    +'<line x1="60" y1="2" x2="60" y2="16"/><line x1="34" y1="8" x2="42" y2="20"/><line x1="86" y1="8" x2="78" y2="20"/>'
+    +'<line x1="14" y1="24" x2="28" y2="30"/><line x1="106" y1="24" x2="92" y2="30"/></g>'
+    +'<path d="M18 78 Q14 34 60 30 Q106 34 102 78 Q60 62 18 78Z" fill="#0e7a4a"/>'
+    +'<circle cx="60" cy="52" r="15" fill="#f7ecd0" stroke="#c49a1f" stroke-width="3"/>'
+    +'<path d="M10 80 Q60 64 110 80 Q60 92 10 80Z" fill="#c49a1f"/></svg>';
+}
+function renderLogin(errMsg){
+  var isEmp = loginMode==="employee";
+  document.getElementById("app").innerHTML =
+    '<div class="login-page"><div class="login-card">'
+    +'<div class="logo-mark">'+logoSVG()+"</div>"
+    +'<div class="company-name">رحلة الحج</div>'
+    +'<div class="company-sub">'+esc(state.company.name)+" — "+esc(state.company.sub)+"</div>"
+    +'<div class="company-en">HAJJ JOURNEY</div>'
+    +'<div class="switch">'
+    +'<button class="'+(isEmp?"":"active")+'" onclick="setLoginMode(\'hajj\')">🕌 دخول حاج</button>'
+    +'<button class="'+(isEmp?"active":"")+'" onclick="setLoginMode(\'employee\')">🪪 دخول موظف</button>'
+    +"</div>"
+    +(isEmp
+      ? '<div class="portal-title">بوابة الموظفين</div>'
+        +'<label>البريد الإلكتروني</label><input id="liEmail" type="email" autocomplete="username">'
+        +'<label>كلمة المرور</label><input id="liPass" type="password" autocomplete="current-password">'
+        +'<button class="btn-gold" onclick="doEmployeeLogin()">دخول الموظف</button>'
+        +'<div class="demo-note">نسخة تجريبية — دخول الأدمن: admin@durrat.sa / كلمة المرور: 1234<br>وتقدر تغيرها من داخل التطبيق بعد الدخول.</div>'
+      : '<div class="portal-title">بوابة ضيوف الرحمن</div>'
+        +'<label>رقم الهوية / الإقامة</label><input id="liId" type="text" inputmode="numeric" autocomplete="off">'
+        +'<button class="btn-gold" onclick="doHajjLogin()">دخول الحاج</button>')
+    +'<div class="err" id="liErr"'+(errMsg?' style="display:block"':"")+">"+esc(errMsg||"")+"</div>"
+    +'</div><div class="credit">برمجة / صابر حميده</div></div>';
+  var first=document.querySelector(".login-card input");
+  if(first){ first.focus(); }
+  document.querySelectorAll(".login-card input").forEach(function(inp){
+    inp.addEventListener("keydown",function(e){ if(e.key==="Enter") isEmp?doEmployeeLogin():doHajjLogin(); });
+  });
+}
+function setLoginMode(m){ loginMode=m; renderLogin(); }
+function setSession(s){ session=s; sessionStorage.setItem(SESSION_KEY, JSON.stringify(s)); }
+function doEmployeeLogin(){
+  var email=document.getElementById("liEmail").value.trim().toLowerCase();
+  var pass=document.getElementById("liPass").value;
+  if(email===String(state.admin.email).toLowerCase() && pass===state.admin.pass){
+    setSession({type:"employee", name:"الأدمن", email:email, role:"أدمن"}); return renderApp();
+  }
+  var emp=state.employees.find(function(e){ return String(e.email).toLowerCase()===email && e.pass===pass; });
+  if(emp){ setSession({type:"employee", name:emp.name, email:email, role:emp.role||"موظف"}); return renderApp(); }
+  renderLogin("البريد أو كلمة المرور مش صح. اتأكد وحاول تاني.");
+}
+function doHajjLogin(){
+  var idn=normDigits(document.getElementById("liId").value);
+  var p=activePilgrims().find(function(x){ return normDigits(x.idNumber)===idn && idn; });
+  if(!p) return renderLogin("رقم الهوية ده مش مسجل عندنا. اتأكد من الرقم أو كلم الشركة.");
+  setSession({type:"hajj", pilgrimId:p.id}); renderApp();
+}
+function logout(){ session=null; sessionStorage.removeItem(SESSION_KEY); loginMode="employee"; renderLogin(); }
+
+/* ---------- app shell ---------- */
+var SECTIONS = [
+  {id:"home", icon:"🏠", title:"الرئيسية", subs:[["dash","لوحة الإحصاءات"]]},
+  {id:"pilgrims", icon:"🧕", title:"بيانات الحجاج", subs:[
+    ["search","بحث عن حاج"],["reports","تقارير الحجاج"],["cities","بيانات المدن"],
+    ["points","نقاط التجمع"],["supGroups","مجموعات المشرفين"],["deleted","الحجاج المحذوفين"]]},
+  {id:"mina", icon:"⛺", title:"السكن بمنى", subs:[["minaCamps","مخيمات منى"],["minaAssign","التسكين بمنى"],["minaReports","تقارير منى"]]},
+  {id:"arafa", icon:"🏕️", title:"السكن بعرفة", subs:[["arafaCamps","مخيمات عرفة"],["arafaHalls","صالات عرفة"],["arafaAssign","التسكين بعرفة"],["arafaReports","تقارير عرفة"]]},
+  {id:"buses", icon:"🚌", title:"الحافلات", subs:[["busData","بيانات الحافلات"],["busAssign","توزيع الحجاج"],["busReports","تقارير الحافلات"]]},
+  {id:"sms", icon:"✉️", title:"الرسائل النصية", subs:[["smsSend","إرسال الرسائل"],["ann","التنبيهات"],["smsLog","متابعة التنبيهات"],["smsTemplates","ترميز الرسائل"],["smsPilgrim","رسائل الحاج"]]},
+  {id:"whatsapp", icon:"💬", title:"رسائل الواتس أب", subs:[["waSend","إرسال الرسائل"],["waPilgrim","رسائل الحاج"],["waTemplates","ترميز الرسائل"]]},
+  {id:"services", icon:"🧳", title:"خدمات عامة", subs:[["pilgrimNotes","ملاحظات الحجاج"],["bags","الشنط ومواقعها"],["surveys","الاستبانات"]]},
+  {id:"trips", icon:"🧭", title:"بيانات الرحلات", subs:[["tripData","الرحلات"],["tripPilgrims","حجاج الرحلات"],["tripReports","تقارير الرحلات"]]},
+  {id:"tawfeej", icon:"🚶", title:"التفويج", subs:[["tawfeejTimes","مواعيد التفويج"],["lost","الحجاج التائهون"],["guideGroups","مجموعات المرشدين"]]},
+  {id:"settings", icon:"⚙️", title:"الإعدادات", subs:[["company","إعدادات الشركة"],["employees","الموظفون والمستخدمون"],["password","تغيير كلمة المرور"],["backup","النسخة الاحتياطية"]]}
+];
+var curSec="home", curSub="dash", sidebarOpen=true, searchText="", reportState=null;
+function renderApp(){
+  if(!session) return renderLogin();
+  if(session.type==="hajj") return renderHajj();
+  var nav = SECTIONS.map(function(sec){
+    var open = sec.id===curSec;
+    return '<div class="sec'+(open?" open":"")+'">'
+      +'<button class="sec-btn'+(open?" active":"")+'" onclick="goSection(\''+sec.id+'\')"><span>'+sec.icon+" "+sec.title+'</span><span>'+(open?"▾":"▸")+"</span></button>"
+      +'<div class="subs">'+sec.subs.map(function(s){
+          return '<button class="'+(open&&curSub===s[0]?"active":"")+'" onclick="goSub(\''+sec.id+"','"+s[0]+'\')">'+s[1]+"</button>";
+        }).join("")+"</div></div>";
+  }).join("");
+  document.getElementById("app").innerHTML =
+    '<div class="topbar"><div style="display:flex;gap:10px;align-items:center">'
+    +'<button class="btn-menu no-print" onclick="toggleSidebar()">☰</button>'
+    +'<div class="brand">رحلة الحج<small>'+esc(state.company.name)+" — موسم "+esc(state.company.season)+"</small></div></div>"
+    +'<div class="userbox no-print"><span>'+esc(session.name)+" ("+esc(session.role)+')</span>'
+    +'<button class="btn-out" onclick="logout()">تسجيل خروج</button></div></div>'
+    +'<div class="layout"><aside class="sidebar no-print'+(sidebarOpen?"":" closed")+'" id="sidebar">'+nav
+    +'<div class="sec"><button class="sec-btn" onclick="logout()"><span>🚪 تسجيل خروج</span></button></div>'
+    +'</aside><main id="main"></main></div>';
+  renderPage();
+}
+function toggleSidebar(){ sidebarOpen=!sidebarOpen; var s=document.getElementById("sidebar"); if(s) s.className="sidebar no-print"+(sidebarOpen?"":" closed"); }
+function goSection(id){
+  var sec=SECTIONS.find(function(s){return s.id===id;});
+  curSec=id; curSub=sec.subs[0][0]; searchText=""; reportState=null; renderApp();
+}
+function goSub(sec,sub){ curSec=sec; curSub=sub; searchText=""; reportState=null; renderApp(); }
+function pageTitle(t){ return '<h2 class="page">'+esc(t)+"</h2>"
+  +'<div class="print-head"><h1>'+esc(state.company.name)+" — "+esc(state.company.sub)+"</h1><p>"+esc(t)+" — "+today()+"</p></div>"; }
+function renderPage(){
+  var m=document.getElementById("main"); if(!m) return;
+  var fn = PAGES[curSub] || PAGES.dash;
+  m.innerHTML = fn();
+  if(PAGE_INIT[curSub]) PAGE_INIT[curSub]();
+}
+var PAGES={}, PAGE_INIT={};
+
+/* ---------- dashboard ---------- */
+function countBy(list, keyFn){
+  var map={};
+  list.forEach(function(x){ var k=keyFn(x)||"غير محدد"; map[k]=(map[k]||0)+1; });
+  return Object.keys(map).map(function(k){return {label:k,value:map[k]};}).sort(function(a,b){return b.value-a.value;});
+}
+function barChart(title, data, gold){
+  var max=Math.max.apply(null,data.map(function(d){return d.value;}).concat([1]));
+  return '<div class="chart"><h3>'+esc(title)+"</h3>"
+    +(data.length?data.map(function(d){
+        return '<div class="bar-row"><div class="lbl">'+esc(d.label)+'</div><div class="bar-track"><div class="bar-fill'+(gold?" gold":"")+'" style="width:'+Math.round(d.value/max*100)+'%"></div></div><div class="val">'+d.value+"</div></div>";
+      }).join(""):'<div class="empty">مفيش بيانات لسه.</div>')
+    +"</div>";
+}
+function statBox(label,value,gold){ return '<div class="stat">'+esc(label)+'<b'+(gold?' class="gold"':"")+">"+value+"</b></div>"; }
+PAGES.dash=function(){
+  var ps=visiblePilgrims();
+  var men=ps.filter(function(p){return p.gender==="ذكر";}).length;
+  var women=ps.filter(function(p){return p.gender==="أنثى";}).length;
+  var main=ps.filter(function(p){return p.bookingType==="رئيسي";}).length;
+  var comp=ps.filter(function(p){return p.bookingType==="مرافق";}).length;
+  var wait=ps.filter(function(p){return p.bookingType==="انتظار";}).length;
+  var saudi=ps.filter(function(p){return (p.nationality||"").indexOf("سعودي")!==-1;}).length;
+  var minaCap=state.minaCamps.reduce(function(a,c){return a+(Number(c.capacity)||0);},0);
+  var arafaCap=state.arafaCamps.reduce(function(a,c){return a+(Number(c.capacity)||0);},0)
+              +state.arafaHalls.reduce(function(a,c){return a+(Number(c.capacity)||0);},0);
+  var busCap=state.buses.reduce(function(a,b){return a+(Number(b.capacity)||0);},0);
+  var natRows=countBy(ps,function(p){return p.nationality;}).map(function(d){
+    var m=ps.filter(function(p){return (p.nationality||"غير محدد")===d.label&&p.gender==="ذكر";}).length;
+    var w=ps.filter(function(p){return (p.nationality||"غير محدد")===d.label&&p.gender==="أنثى";}).length;
+    return "<tr><td class='name'>"+esc(d.label)+"</td><td>"+m+"</td><td>"+w+"</td><td><b>"+d.value+"</b></td></tr>";
+  });
+  return pageTitle("الرئيسية — لوحة الإحصاءات")
+    +'<div class="group-title">بيانات الحجاج</div><div class="stats">'
+    +statBox("إجمالي الحجاج",ps.length)+statBox("ذكور",men)+statBox("إناث",women)+"</div>"
+    +'<div class="group-title">إحصاءات الحجز</div><div class="stats">'
+    +statBox("إجمالي الحجوزات",ps.length)+statBox("رئيسي",main)+statBox("مرافق",comp)+statBox("قائمة انتظار",wait,true)+"</div>"
+    +'<div class="group-title">الجنسيات</div><div class="stats">'
+    +statBox("إجمالي الجنسيات",countBy(ps,function(p){return p.nationality;}).length)
+    +statBox("سعودي",saudi)+statBox("غير سعودي",ps.length-saudi)+"</div>"
+    +'<div class="group-title">السكن والحافلات</div><div class="stats">'
+    +statBox("سعة مخيمات منى",minaCap)+statBox("سعة سكن عرفة",arafaCap)
+    +statBox("عدد الحافلات",state.buses.length)+statBox("سعة الحافلات",busCap)+"</div>"
+    +'<div class="charts-grid">'
+    +barChart("التوزيع حسب المدينة",countBy(ps,function(p){return p.city;}))
+    +barChart("التوزيع حسب الجنس",countBy(ps,function(p){return p.gender;}),true)
+    +barChart("التوزيع حسب الحالة",countBy(ps,function(p){return p.status;}))
+    +barChart("التوزيع حسب الجنسية",countBy(ps,function(p){return p.nationality;}),true)
+    +"</div>"
+    +'<div class="group-title">إحصاء الجنسيات — رجال ونساء</div>'
+    +'<div class="toolbar no-print"><button class="btn-alt" onclick="exportNatStats()">📊 تصدير Excel</button>'
+    +'<button class="btn-alt" onclick="window.print()">🖨️ طباعة</button></div>'
+    +tableHTML(["الجنسية","رجال","نساء","الإجمالي"],natRows,"لسه مفيش حجاج مسجلين.");
+};
+function exportNatStats(){
+  var ps=visiblePilgrims();
+  var rows=countBy(ps,function(p){return p.nationality;}).map(function(d){
+    return [d.label,
+      ps.filter(function(p){return (p.nationality||"غير محدد")===d.label&&p.gender==="ذكر";}).length,
+      ps.filter(function(p){return (p.nationality||"غير محدد")===d.label&&p.gender==="أنثى";}).length,
+      d.value];
+  });
+  exportCSV("احصاء-الجنسيات",["الجنسية","رجال","نساء","الإجمالي"],rows);
+}
+
+/* ---------- pilgrims ---------- */
+var PILGRIM_HEADERS=["م","الاسم","رقم الحجز","الهوية/الإقامة","الجوال","المدينة","الجنسية","الجنس","الحالة","نوع الحجز","المشرف","المرشد","مخيم منى","مخيم عرفة","الحافلة","الرحلة","نقطة التجمع"];
+function pilgrimRow(p,i,withActions){
+  return "<tr><td>"+(i+1)+"</td><td class='name'>"+esc(p.name)+"</td><td>"+esc(p.bookingNo)+"</td><td>"+esc(p.idNumber)
+    +"</td><td>"+esc(p.mobile)+"</td><td>"+esc(p.city)+"</td><td>"+esc(p.nationality)+"</td><td>"+esc(p.gender)
+    +"</td><td>"+esc(p.status)+"</td><td>"+esc(p.bookingType)+"</td><td>"+esc(p.supervisor)+"</td><td>"+esc(p.guide)
+    +"</td><td>"+esc(campName(state.minaCamps,p.minaCampId))+"</td><td>"+esc(campName(state.arafaCamps,p.arafaCampId))
+    +"</td><td>"+esc(busName(p.busId))+"</td><td>"+esc(tripName(p.tripId))+"</td><td>"+esc(p.point)+"</td>"
+    +(withActions?actBtns("pilgrim",p.id):"")+"</tr>";
+}
+function pilgrimCSVRow(p,i){
+  return [i+1,p.name,p.bookingNo,p.idNumber,p.mobile,p.city,p.nationality,p.gender,p.status,p.bookingType,
+    p.supervisor,p.guide,campName(state.minaCamps,p.minaCampId),campName(state.arafaCamps,p.arafaCampId),
+    busName(p.busId),tripName(p.tripId),p.point,p.notes];
+}
+function searchToolbar(extra){
+  return '<div class="toolbar no-print"><input class="search" id="pgSearch" placeholder="ابحث بالاسم أو الهوية أو الجوال أو رقم الحجز…" value="'+esc(searchText)+'" oninput="searchText=this.value;renderPage();var el=document.getElementById(\'pgSearch\');el.focus();el.setSelectionRange(el.value.length,el.value.length)">'
+    +(extra||"")+"</div>";
+}
+function filterSearch(list){
+  var q=searchText.trim(); if(!q) return list;
+  var qn=normDigits(q);
+  return list.filter(function(p){
+    return (p.name||"").indexOf(q)!==-1 || (qn && normDigits(p.idNumber).indexOf(qn)!==-1)
+      || (qn && normDigits(p.mobile).indexOf(qn)!==-1) || (p.bookingNo||"").indexOf(q)!==-1;
+  });
+}
+PAGES.search=function(){
+  var list=filterSearch(visiblePilgrims());
+  return pageTitle("بيانات الحجاج — بحث عن حاج")
+    +searchToolbar('<button class="btn-add" onclick="addPilgrim()">➕ إضافة حاج</button>'
+      +'<button class="btn-alt" onclick="importPilgrims()">📥 استيراد CSV</button>'
+      +'<button class="btn-alt" onclick="downloadTemplate()">📄 نموذج الاستيراد</button>'
+      +'<button class="btn-alt" onclick="exportPilgrims()">📊 تصدير Excel</button>'
+      +'<button class="btn-alt" onclick="window.print()">🖨️ طباعة</button>')
+    +'<div class="stats"><div class="stat">المعروض<b>'+list.length+'</b></div></div>'
+    +tableHTML(PILGRIM_HEADERS.concat(["إجراءات"]),list.map(function(p,i){return pilgrimRow(p,i,true);}),
+      searchText?"مفيش حاج مطابق للبحث.":"لسه مفيش حجاج. دوس «إضافة حاج» أو استورد ملف CSV.");
+};
+function pilgrimFields(){
+  return [
+    {k:"name",label:"اسم الحاج",required:true},{k:"bookingNo",label:"رقم الحجز"},
+    {k:"idNumber",label:"رقم الهوية / الإقامة",required:true},{k:"mobile",label:"رقم الجوال"},
+    {k:"city",label:"المدينة",type:"select",options:state.cities.map(function(c){return c.name;})},
+    {k:"nationality",label:"الجنسية"},
+    {k:"gender",label:"الجنس",type:"select",options:["ذكر","أنثى"]},
+    {k:"status",label:"الحالة",type:"select",options:["مؤكد","قيد التأكيد","ملغي","منسحب"]},
+    {k:"bookingType",label:"نوع الحجز",type:"select",options:["رئيسي","مرافق","انتظار"]},
+    {k:"companionId",label:"هوية المرافق"},{k:"companionName",label:"اسم المرافق"},
+    {k:"supervisor",label:"المشرف"},{k:"guide",label:"المرشد"},
+    {k:"minaCampId",label:"مخيم منى",type:"select",options:state.minaCamps.map(function(c){return {v:c.id,t:campName(state.minaCamps,c.id)};})},
+    {k:"arafaCampId",label:"مخيم عرفة",type:"select",options:state.arafaCamps.map(function(c){return {v:c.id,t:campName(state.arafaCamps,c.id)};})},
+    {k:"busId",label:"الحافلة",type:"select",options:state.buses.map(function(b){return {v:b.id,t:busName(b.id)};})},
+    {k:"tripId",label:"الرحلة",type:"select",options:state.trips.map(function(t){return {v:t.id,t:t.name};})},
+    {k:"point",label:"نقطة التجمع",type:"select",options:state.points.map(function(c){return c.name;})},
+    {k:"notes",label:"ملاحظات",type:"textarea"}
+  ];
+}
+function savePilgrimForm(existing, out){
+  out.idNumber=normDigits(out.idNumber); out.mobile=normDigits(out.mobile); out.companionId=normDigits(out.companionId);
+  if(isDuplicateId(state.pilgrims,out.idNumber,existing?existing.id:null)){
+    toast("رقم الهوية ده مسجل لحاج تاني."); return false;
+  }
+  if(existing) Object.assign(existing,out);
+  else state.pilgrims.push(Object.assign({id:uid(),deleted:false},out));
+  save(); closeDialog(); renderPage();
+  toast(existing?"اتحفظ تعديل الحاج.":"اتسجل الحاج: "+out.name);
+  return true;
+}
+function addPilgrim(){ formDialog("إضافة حاج",pilgrimFields(),{status:"مؤكد",bookingType:"رئيسي"},function(out){savePilgrimForm(null,out);}); }
+function exportPilgrims(){
+  var list=filterSearch(visiblePilgrims());
+  exportCSV("بيانات-الحجاج",PILGRIM_HEADERS.concat(["ملاحظات"]),list.map(pilgrimCSVRow));
+}
+var CSV_MAP={"الاسم":"name","اسم الحاج":"name","name":"name","رقم الحجز":"bookingNo","الهوية":"idNumber",
+  "رقم الهوية":"idNumber","رقم الهوية / الإقامة":"idNumber","id":"idNumber","الجوال":"mobile","رقم الجوال":"mobile",
+  "المدينة":"city","الجنسية":"nationality","الجنس":"gender","الحالة":"status","نوع الحجز":"bookingType",
+  "المشرف":"supervisor","المرشد":"guide","نقطة التجمع":"point","ملاحظات":"notes"};
+function downloadTemplate(){
+  download("نموذج-استيراد-الحجاج.csv","﻿الاسم,رقم الحجز,رقم الهوية,الجوال,المدينة,الجنسية,الجنس,الحالة,نوع الحجز,المشرف,المرشد,نقطة التجمع,ملاحظات\r\n",
+    "text/csv;charset=utf-8");
+  toast("اتنزل نموذج الاستيراد.");
+}
+function importPilgrims(){
+  pickFile(".csv,text/csv",function(f){ readFile(f,function(text){
+    var rows=parseCSV(text);
+    if(rows.length<2){ toast("الملف فاضي أو مفيهوش بيانات."); return; }
+    var head=rows[0].map(function(h){return CSV_MAP[String(h).trim()]||"";});
+    var added=0, rejected=[];
+    rows.slice(1).forEach(function(r,idx){
+      var p={id:uid(),deleted:false,status:"مؤكد",bookingType:"رئيسي"};
+      head.forEach(function(k,i){ if(k) p[k]=String(r[i]==null?"":r[i]).trim(); });
+      p.idNumber=normDigits(p.idNumber); p.mobile=normDigits(p.mobile);
+      if(!p.name){ rejected.push("سطر "+(idx+2)+": مفيش اسم"); return; }
+      if(!p.idNumber){ rejected.push("سطر "+(idx+2)+" ("+p.name+"): مفيش رقم هوية"); return; }
+      if(isDuplicateId(state.pilgrims,p.idNumber,null)){ rejected.push("سطر "+(idx+2)+" ("+p.name+"): الهوية مكررة"); return; }
+      state.pilgrims.push(p); added++;
+    });
+    save(); renderPage();
+    openDialog("<h2>نتيجة الاستيراد</h2><p>اتضاف <b>"+added+"</b> حاج، واترفض <b>"+rejected.length+"</b>.</p>"
+      +(rejected.length?'<div style="max-height:220px;overflow-y:auto;background:#f7faf8;border-radius:10px;padding:10px 14px;font-size:14px">'
+        +rejected.map(function(x){return esc(x);}).join("<br>")+"</div>":"")
+      +'<div class="row"><button class="btn-save" onclick="closeDialog()">تمام</button></div>');
+  }); });
+}
+var REPORT_TYPES=[["all","جميع البيانات"],["noBus","بدون حافلة"],["noMina","بدون سكن منى"],["noArafa","بدون سكن عرفة"],
+  ["noTrip","بدون رحلة"],["supervisor","حجاج المشرف"],["alpha","أبجدي"],["men","عصبة الرجال"],["women","عصبة النساء"]];
+PAGES.reports=function(){
+  var ps=visiblePilgrims();
+  var sups=countBy(ps,function(p){return p.supervisor;}).map(function(d){return d.label;});
+  var cities=countBy(ps,function(p){return p.city;}).map(function(d){return d.label;});
+  var nats=countBy(ps,function(p){return p.nationality;}).map(function(d){return d.label;});
+  function sel(id,label,opts){
+    return '<select id="'+id+'"><option value="">'+label+'</option>'
+      +opts.map(function(o){return '<option value="'+esc(o)+'">'+esc(o)+"</option>";}).join("")+"</select>";
+  }
+  var html=pageTitle("تقارير الحجاج")
+    +'<div class="toolbar no-print">'
+    +sel("fGender","كل الجنسين",["ذكر","أنثى"])+sel("fCity","كل المدن",cities)
+    +sel("fNat","كل الجنسيات",nats)+sel("fStatus","كل الحالات",["مؤكد","قيد التأكيد","ملغي","منسحب"])
+    +sel("fSup","كل المشرفين",sups)+"</div>"
+    +'<div class="toolbar no-print">'
+    +REPORT_TYPES.map(function(r){
+        return '<button class="btn-alt" onclick="runReport(\''+r[0]+'\')">'+r[1]+"</button>";
+      }).join("")+"</div>";
+  if(reportState){
+    html+='<div class="group-title">'+esc(reportState.title)+" — "+reportState.list.length+" حاج</div>"
+      +'<div class="toolbar no-print"><button class="btn-alt" onclick="exportReport()">📊 تصدير Excel</button>'
+      +'<button class="btn-alt" onclick="window.print()">🖨️ طباعة التقرير</button></div>'
+      +tableHTML(PILGRIM_HEADERS,reportState.list.map(function(p,i){return pilgrimRow(p,i,false);}),"مفيش حجاج في التقرير ده.");
+  } else {
+    html+='<div class="card"><div class="empty">اختار الفلاتر اللي عاوزها وبعدين دوس زرار التقرير.</div></div>';
+  }
+  return html;
+};
+function runReport(type){
+  var ps=visiblePilgrims();
+  var g=document.getElementById("fGender").value, c=document.getElementById("fCity").value,
+      n=document.getElementById("fNat").value, s=document.getElementById("fStatus").value,
+      sup=document.getElementById("fSup").value;
+  var list=reportFilter(ps,type,sup);
+  list=list.filter(function(p){
+    return (!g||p.gender===g)&&(!c||p.city===c)&&(!n||p.nationality===n)&&(!s||p.status===s)
+      &&(type==="supervisor"||!sup||p.supervisor===sup);
+  });
+  var title=(REPORT_TYPES.find(function(r){return r[0]===type;})||[])[1]||"تقرير";
+  if(type==="supervisor"&&sup) title+=": "+sup;
+  reportState={title:title,list:list};
+  renderPage();
+}
+function exportReport(){
+  if(!reportState) return;
+  exportCSV(reportState.title.replace(/\s+/g,"-"),PILGRIM_HEADERS.concat(["ملاحظات"]),reportState.list.map(pilgrimCSVRow));
+}
+PAGES.deleted=function(){
+  var list=state.pilgrims.filter(function(p){return p.deleted;});
+  return pageTitle("الحجاج المحذوفين")
+    +tableHTML(["م","الاسم","الهوية/الإقامة","الجوال","المدينة","إجراءات"],
+      list.map(function(p,i){
+        return "<tr><td>"+(i+1)+"</td><td class='name'>"+esc(p.name)+"</td><td>"+esc(p.idNumber)+"</td><td>"
+          +esc(p.mobile)+"</td><td>"+esc(p.city)+"</td><td><div class='actions'>"
+          +'<button class="b-edit" onclick="restorePilgrim(\''+p.id+'\')">استرجاع</button>'
+          +'<button class="b-del" onclick="purgePilgrim(\''+p.id+'\')">حذف نهائي</button></div></td></tr>';
+      }),"مفيش حجاج محذوفين.");
+};
+function restorePilgrim(id){ var p=byId(state.pilgrims,id); if(p){p.deleted=false;save();renderPage();toast("رجع الحاج: "+p.name);} }
+function purgePilgrim(id){
+  var p=byId(state.pilgrims,id); if(!p) return;
+  confirmDialog("حذف نهائي","متأكد إنك عاوز تحذف «"+esc(p.name)+"» نهائيًا؟ مش هتقدر ترجعه.","أيوه، احذف نهائي",function(){
+    state.pilgrims=state.pilgrims.filter(function(x){return x.id!==id;}); save(); renderPage(); toast("اتحذف نهائيًا.");
+  });
+}
+
+/* ---------- generic lists ---------- */
+var LISTS={
+  cities:{title:"بيانات المدن",key:"cities",fields:[{k:"name",label:"اسم المدينة",required:true},{k:"notes",label:"ملاحظات"}],
+    cols:["المدينة","عدد الحجاج","ملاحظات"],row:function(c){return [c.name,activePilgrims().filter(function(p){return p.city===c.name;}).length,c.notes];}},
+  points:{title:"نقاط التجمع",key:"points",fields:[{k:"name",label:"اسم نقطة التجمع",required:true},{k:"city",label:"المدينة"},{k:"notes",label:"ملاحظات"}],
+    cols:["نقطة التجمع","المدينة","عدد الحجاج","ملاحظات"],row:function(c){return [c.name,c.city,activePilgrims().filter(function(p){return p.point===c.name;}).length,c.notes];}},
+  supGroups:{title:"مجموعات المشرفين",key:"supGroups",fields:[{k:"name",label:"اسم المجموعة",required:true},{k:"supervisor",label:"المشرف"},{k:"notes",label:"ملاحظات"}],
+    cols:["المجموعة","المشرف","حجاج المشرف","ملاحظات"],row:function(c){return [c.name,c.supervisor,activePilgrims().filter(function(p){return p.supervisor===c.supervisor;}).length,c.notes];}},
+  guideGroups:{title:"مجموعات المرشدين",key:"guideGroups",fields:[{k:"name",label:"اسم المجموعة",required:true},{k:"guide",label:"المرشد"},{k:"notes",label:"ملاحظات"}],
+    cols:["المجموعة","المرشد","حجاج المرشد","ملاحظات"],row:function(c){return [c.name,c.guide,activePilgrims().filter(function(p){return p.guide===c.guide;}).length,c.notes];}},
+  minaCamps:{title:"مخيمات منى",key:"minaCamps",camp:"minaCampId",
+    fields:[{k:"number",label:"رقم المخيم"},{k:"name",label:"اسم المخيم",required:true},{k:"location",label:"الموقع"},
+      {k:"capacity",label:"السعة",type:"number"},{k:"supervisor",label:"المشرف"}],
+    cols:["الرقم","المخيم","الموقع","السعة","المسكن","المتبقي","المشرف"],
+    row:function(c){var n=activePilgrims().filter(function(p){return p.minaCampId===c.id;}).length;
+      return [c.number,c.name,c.location,c.capacity||"—",n,(Number(c.capacity)||0)?(Number(c.capacity)-n):"—",c.supervisor];}},
+  arafaCamps:{title:"مخيمات عرفة",key:"arafaCamps",camp:"arafaCampId",
+    fields:[{k:"number",label:"رقم المخيم"},{k:"name",label:"اسم المخيم",required:true},{k:"location",label:"الموقع"},
+      {k:"capacity",label:"السعة",type:"number"},{k:"supervisor",label:"المشرف"}],
+    cols:["الرقم","المخيم","الموقع","السعة","المسكن","المتبقي","المشرف"],
+    row:function(c){var n=activePilgrims().filter(function(p){return p.arafaCampId===c.id;}).length;
+      return [c.number,c.name,c.location,c.capacity||"—",n,(Number(c.capacity)||0)?(Number(c.capacity)-n):"—",c.supervisor];}},
+  arafaHalls:{title:"صالات عرفة",key:"arafaHalls",
+    fields:[{k:"number",label:"رقم الصالة"},{k:"name",label:"اسم الصالة",required:true},{k:"location",label:"الموقع"},
+      {k:"capacity",label:"السعة",type:"number"},{k:"supervisor",label:"المشرف"}],
+    cols:["الرقم","الصالة","الموقع","السعة","المشرف"],
+    row:function(c){return [c.number,c.name,c.location,c.capacity||"—",c.supervisor];}},
+  busData:{title:"بيانات الحافلات",key:"buses",
+    fields:[{k:"number",label:"رقم الحافلة",required:true},{k:"plate",label:"اللوحة"},{k:"driver",label:"السائق"},
+      {k:"driverMobile",label:"جوال السائق"},{k:"capacity",label:"السعة",type:"number"},{k:"supervisor",label:"المشرف"}],
+    cols:["الرقم","اللوحة","السائق","جوال السائق","السعة","الركاب","المتبقي","المشرف"],
+    row:function(b){var n=activePilgrims().filter(function(p){return p.busId===b.id;}).length;
+      return [b.number,b.plate,b.driver,b.driverMobile,b.capacity||"—",n,(Number(b.capacity)||0)?(Number(b.capacity)-n):"—",b.supervisor];}},
+  tripData:{title:"بيانات الرحلات",key:"trips",
+    fields:[{k:"name",label:"اسم / رقم الرحلة",required:true},{k:"from",label:"من"},{k:"to",label:"إلى"},
+      {k:"date",label:"التاريخ",type:"date"},{k:"time",label:"الوقت",type:"time"},{k:"supervisor",label:"المشرف"}],
+    cols:["الرحلة","من","إلى","التاريخ","الوقت","المشرف","عدد الحجاج"],
+    row:function(t){return [t.name,t.from,t.to,t.date,t.time,t.supervisor,
+      activePilgrims().filter(function(p){return p.tripId===t.id;}).length];}}
+};
+Object.keys(LISTS).forEach(function(pageId){
+  var cfg=LISTS[pageId];
+  PAGES[pageId]=function(){
+    var list=state[cfg.key];
+    return pageTitle(cfg.title)
+      +'<div class="toolbar no-print"><button class="btn-add" onclick="addItem(\''+pageId+'\')">➕ إضافة</button>'
+      +'<button class="btn-alt" onclick="exportList(\''+pageId+'\')">📊 تصدير Excel</button>'
+      +'<button class="btn-alt" onclick="window.print()">🖨️ طباعة</button></div>'
+      +tableHTML(["م"].concat(cfg.cols).concat(["إجراءات"]),
+        list.map(function(item,i){
+          return "<tr><td>"+(i+1)+"</td>"+cfg.row(item).map(function(v,j){
+            return "<td"+(j===0||j===1?" class='name'":"")+">"+esc(v==null?"":v)+"</td>";
+          }).join("")+actBtns(pageId,item.id)+"</tr>";
+        }),"لسه مفيش بيانات. دوس «إضافة».");
+  };
+});
+function addItem(pageId){
+  var cfg=LISTS[pageId];
+  formDialog("إضافة — "+cfg.title,cfg.fields,{},function(out){
+    out.id=uid(); state[cfg.key].push(out); save(); closeDialog(); renderPage(); toast("اتضافت بنجاح.");
+  });
+}
+function exportList(pageId){
+  var cfg=LISTS[pageId];
+  exportCSV(cfg.title.replace(/\s+/g,"-"),["م"].concat(cfg.cols),
+    state[cfg.key].map(function(item,i){return [i+1].concat(cfg.row(item));}));
+}
+function editItem(kind,id){
+  if(kind==="pilgrim"){
+    var p=byId(state.pilgrims,id); if(!p) return;
+    return formDialog("تعديل حاج: "+p.name,pilgrimFields(),p,function(out){savePilgrimForm(p,out);});
+  }
+  var cfg=LISTS[kind]; if(!cfg) return;
+  var item=byId(state[cfg.key],id); if(!item) return;
+  formDialog("تعديل — "+cfg.title,cfg.fields,item,function(out){
+    Object.assign(item,out); save(); closeDialog(); renderPage(); toast("اتحفظ التعديل.");
+  });
+}
+function delItem(kind,id){
+  if(kind==="pilgrim"){
+    var p=byId(state.pilgrims,id); if(!p) return;
+    return confirmDialog("حذف حاج","متأكد إنك عاوز تحذف «"+esc(p.name)+"»؟ هيروح لقائمة الحجاج المحذوفين وتقدر ترجعه.",
+      "أيوه، احذف",function(){ p.deleted=true; save(); renderPage(); toast("اتحذف الحاج."); });
+  }
+  var cfg=LISTS[kind]; if(!cfg) return;
+  var item=byId(state[cfg.key],id); if(!item) return;
+  confirmDialog("حذف","متأكد إنك عاوز تحذف «"+esc(item.name||item.number||"")+"»؟","أيوه، احذف",function(){
+    state[cfg.key]=state[cfg.key].filter(function(x){return x.id!==id;});
+    if(cfg.camp) state.pilgrims.forEach(function(p){ if(p[cfg.camp]===id) p[cfg.camp]=""; });
+    if(cfg.key==="buses") state.pilgrims.forEach(function(p){ if(p.busId===id) p.busId=""; });
+    if(cfg.key==="trips") state.pilgrims.forEach(function(p){ if(p.tripId===id) p.tripId=""; });
+    save(); renderPage(); toast("اتحذف.");
+  });
+}
+
+/* ---------- assignment (camps / buses / trips) ---------- */
+function assignPage(cfg){
+  var ps=visiblePilgrims();
+  var assigned=ps.filter(function(p){return p[cfg.field];});
+  var unassigned=ps.filter(function(p){return !p[cfg.field];});
+  function cnt(list,g){ return list.filter(function(p){return p.gender===g;}).length; }
+  var targets=state[cfg.key];
+  return pageTitle(cfg.title)
+    +'<div class="stats">'
+    +statBox("مسكن / موزع",assigned.length)+statBox("غير مسكن / غير موزع",unassigned.length,true)
+    +statBox("رجال غير مسكنين",cnt(unassigned,"ذكر"))+statBox("نساء غير مسكنات",cnt(unassigned,"أنثى"))
+    +statBox("رجال مسكنين",cnt(assigned,"ذكر"))+statBox("نساء مسكنات",cnt(assigned,"أنثى"))
+    +"</div>"
+    +searchToolbar()
+    +'<div class="group-title">غير المسكنين — اختر '+esc(cfg.targetLabel)+" لكل حاج</div>"
+    +tableHTML(["م","الاسم","الهوية","الجنس","المشرف",cfg.targetLabel],
+      filterSearch(unassigned).map(function(p,i){
+        return "<tr><td>"+(i+1)+"</td><td class='name'>"+esc(p.name)+"</td><td>"+esc(p.idNumber)+"</td><td>"
+          +esc(p.gender)+"</td><td>"+esc(p.supervisor)+"</td><td>"
+          +'<select onchange="assignPilgrim(\''+cfg.field+"','"+p.id+"',this.value)\">"
+          +'<option value="">— اختر —</option>'
+          +targets.map(function(t){
+              var n=activePilgrims().filter(function(x){return x[cfg.field]===t.id;}).length;
+              var cap=Number(t.capacity)||0;
+              return '<option value="'+t.id+'">'+esc(cfg.targetName(t))+(cap?" ("+n+"/"+cap+")":"")+"</option>";
+            }).join("")+"</select></td></tr>";
+      }),searchText?"مفيش حاج مطابق للبحث.":"كل الحجاج مسكنين. 🎉")
+    +'<div class="group-title">المسكنين</div>'
+    +tableHTML(["م","الاسم","الهوية","الجنس",cfg.targetLabel,"إجراءات"],
+      filterSearch(assigned).map(function(p,i){
+        return "<tr><td>"+(i+1)+"</td><td class='name'>"+esc(p.name)+"</td><td>"+esc(p.idNumber)+"</td><td>"
+          +esc(p.gender)+"</td><td>"+esc(cfg.targetName(byId(targets,p[cfg.field])||{}))+"</td>"
+          +'<td><div class="actions"><button class="b-del" onclick="assignPilgrim(\''+cfg.field+"','"+p.id+'\',\'\')">إلغاء التسكين</button></div></td></tr>';
+      }),"لسه مفيش حد مسكن.");
+}
+function assignPilgrim(field,pilgrimId,targetId){
+  var p=byId(state.pilgrims,pilgrimId); if(!p) return;
+  if(targetId){
+    var key = field==="minaCampId"?"minaCamps":field==="arafaCampId"?"arafaCamps":field==="busId"?"buses":"trips";
+    var t=byId(state[key],targetId);
+    if(t && Number(t.capacity)>0){
+      var n=activePilgrims().filter(function(x){return x[field]===targetId && x.id!==pilgrimId;}).length;
+      if(!capacityOk(t.capacity,n,1)){ toast("السعة كاملة — مفيش مكان فاضي."); renderPage(); return; }
+    }
+  }
+  p[field]=targetId; save(); renderPage();
+  toast(targetId?"اتسكن الحاج: "+p.name:"اتلغى تسكين: "+p.name);
+}
+PAGES.minaAssign=function(){ return assignPage({title:"التسكين بمنى",field:"minaCampId",key:"minaCamps",
+  targetLabel:"مخيم منى",targetName:function(c){return campName(state.minaCamps,c.id);}}); };
+PAGES.arafaAssign=function(){ return assignPage({title:"التسكين بعرفة",field:"arafaCampId",key:"arafaCamps",
+  targetLabel:"مخيم عرفة",targetName:function(c){return campName(state.arafaCamps,c.id);}}); };
+PAGES.busAssign=function(){ return assignPage({title:"توزيع الحجاج على الحافلات",field:"busId",key:"buses",
+  targetLabel:"الحافلة",targetName:function(b){return busName(b.id);}}); };
+PAGES.tripPilgrims=function(){ return assignPage({title:"حجاج الرحلات",field:"tripId",key:"trips",
+  targetLabel:"الرحلة",targetName:function(t){return t.name||"";}}); };
+
+/* ---------- camp / bus / trip reports ---------- */
+function groupReport(cfg){
+  var targets=state[cfg.key];
+  var html=pageTitle(cfg.title)
+    +'<div class="toolbar no-print"><select id="grTarget" onchange="reportState=this.value;renderPage()">'
+    +'<option value="">— اختر '+esc(cfg.targetLabel)+" —</option>"
+    +targets.map(function(t){
+        return '<option value="'+t.id+'"'+(reportState===t.id?" selected":"")+">"+esc(cfg.targetName(t))+"</option>";
+      }).join("")
+    +(cfg.allowNone?'<option value="__none"'+(reportState==="__none"?" selected":"")+">"+esc(cfg.noneLabel)+"</option>":"")
+    +"</select>"
+    +(reportState?'<button class="btn-alt" onclick="exportGroupReport(\''+cfg.field+"','"+cfg.key+'\')">📊 تصدير Excel</button>'
+      +'<button class="btn-alt" onclick="window.print()">🖨️ طباعة الكشف</button>':"")
+    +"</div>";
+  if(reportState){
+    var list=visiblePilgrims().filter(function(p){
+      return reportState==="__none" ? !p[cfg.field] : p[cfg.field]===reportState;
+    });
+    var t=byId(targets,reportState);
+    html+='<div class="group-title">'+esc(reportState==="__none"?cfg.noneLabel:cfg.targetName(t||{}))
+      +" — "+list.length+" حاج</div>"
+      +tableHTML(PILGRIM_HEADERS,list.map(function(p,i){return pilgrimRow(p,i,false);}),"مفيش حجاج في الكشف ده.");
+  } else {
+    html+='<div class="card"><div class="empty">اختر '+esc(cfg.targetLabel)+" عشان يعرض الكشف.</div></div>";
+  }
+  return html;
+}
+function exportGroupReport(field,key){
+  var list=visiblePilgrims().filter(function(p){
+    return reportState==="__none" ? !p[field] : p[field]===reportState;
+  });
+  exportCSV("كشف",PILGRIM_HEADERS.concat(["ملاحظات"]),list.map(pilgrimCSVRow));
+}
+PAGES.minaReports=function(){ return groupReport({title:"تقارير منى — كشف كل مخيم",field:"minaCampId",key:"minaCamps",
+  targetLabel:"المخيم",targetName:function(c){return campName(state.minaCamps,c.id);}}); };
+PAGES.arafaReports=function(){ return groupReport({title:"تقارير عرفة — كشف كل مخيم",field:"arafaCampId",key:"arafaCamps",
+  targetLabel:"المخيم",targetName:function(c){return campName(state.arafaCamps,c.id);}}); };
+PAGES.busReports=function(){ return groupReport({title:"تقارير الحافلات — كشف الركاب",field:"busId",key:"buses",
+  targetLabel:"الحافلة",targetName:function(b){return busName(b.id);},allowNone:true,noneLabel:"بدون حافلة"}); };
+PAGES.tripReports=function(){ return groupReport({title:"تقارير الرحلات — قوائم الركاب",field:"tripId",key:"trips",
+  targetLabel:"الرحلة",targetName:function(t){return t.name||"";},allowNone:true,noneLabel:"بدون رحلة"}); };
+
+/* ---------- messages: sms + whatsapp ---------- */
+var CH = {sms:{label:"الرسائل النصية", icon:"✉️"}, whatsapp:{label:"رسائل الواتس أب", icon:"💬"}};
+PAGES.ann=function(){
+  return pageTitle("التنبيهات — إعلانات تظهر للحاج")
+    +'<div class="toolbar no-print"><button class="btn-add" onclick="addAnnouncement()">➕ إضافة تنبيه</button></div>'
+    +(state.announcements.length?state.announcements.slice().reverse().map(function(a){
+        return '<div class="ann-item"><div><b>'+esc(a.title)+"</b><div>"+esc(a.body)
+          +'</div><div class="date">'+esc(a.date)+'</div></div>'
+          +'<button class="b-del" onclick="delAnnouncement(\''+a.id+'\')">حذف</button></div>';
+      }).join(""):'<div class="card"><div class="empty">لسه مفيش تنبيهات. التنبيهات اللي تضيفها هنا هتظهر للحاج في صفحته.</div></div>');
+};
+function addAnnouncement(){
+  formDialog("إضافة تنبيه",[{k:"title",label:"عنوان التنبيه",required:true},{k:"body",label:"نص التنبيه",type:"textarea",required:true}],{},
+    function(out){ out.id=uid(); out.date=today(); state.announcements.push(out); save(); closeDialog(); renderPage(); toast("اتنشر التنبيه."); });
+}
+function delAnnouncement(id){
+  confirmDialog("حذف تنبيه","متأكد إنك عاوز تحذف التنبيه ده؟","أيوه، احذف",function(){
+    state.announcements=state.announcements.filter(function(a){return a.id!==id;}); save(); renderPage(); toast("اتحذف التنبيه.");
+  });
+}
+function templatesPage(ch){
+  var list=templatesFor(state.templates,ch);
+  return pageTitle("ترميز الرسائل — قوالب "+CH[ch].label)
+    +'<div class="toolbar no-print"><button class="btn-add" onclick="addTemplate(\''+ch+'\')">➕ إضافة قالب</button></div>'
+    +'<p style="color:#5b7a6a">تقدر تستخدم رموز جوه القالب وتتبدل ببيانات الحاج: {الاسم} {المخيم} {الحافلة} {المشرف} {نقطة التجمع} {الرحلة}</p>'
+    +tableHTML(["م","اسم القالب","نص الرسالة","إجراءات"],
+      list.map(function(t,i){
+        return "<tr><td>"+(i+1)+"</td><td class='name'>"+esc(t.name)+"</td><td style='text-align:right'>"+esc(t.body)+"</td>"
+          +'<td><div class="actions"><button class="b-edit" onclick="editTemplate(\''+t.id+'\')">تعديل</button>'
+          +'<button class="b-del" onclick="delTemplate(\''+t.id+'\')">حذف</button></div></td></tr>';
+      }),"لسه مفيش قوالب "+CH[ch].label+".");
+}
+PAGES.smsTemplates=function(){ return templatesPage("sms"); };
+PAGES.waTemplates=function(){ return templatesPage("whatsapp"); };
+function addTemplate(ch){
+  formDialog("إضافة قالب — "+CH[ch].label,[{k:"name",label:"اسم القالب",required:true},{k:"body",label:"نص الرسالة",type:"textarea",required:true}],{},
+    function(out){ out.id=uid(); out.channel=ch; state.templates.push(out); save(); closeDialog(); renderPage(); toast("اتحفظ القالب."); });
+}
+function editTemplate(id){
+  var t=byId(state.templates,id); if(!t) return;
+  formDialog("تعديل قالب — "+CH[channelOf(t)].label,[{k:"name",label:"اسم القالب",required:true},{k:"body",label:"نص الرسالة",type:"textarea",required:true}],t,
+    function(out){ Object.assign(t,out); save(); closeDialog(); renderPage(); toast("اتحفظ التعديل."); });
+}
+function delTemplate(id){
+  confirmDialog("حذف قالب","متأكد إنك عاوز تحذف القالب ده؟","أيوه، احذف",function(){
+    state.templates=state.templates.filter(function(t){return t.id!==id;}); save(); renderPage(); toast("اتحذف القالب.");
+  });
+}
+function fillTemplate(body,p){
+  return String(body||"").replace(/\{الاسم\}/g,p.name||"")
+    .replace(/\{المخيم\}/g,campName(state.minaCamps,p.minaCampId)||"—")
+    .replace(/\{الحافلة\}/g,busName(p.busId)||"—")
+    .replace(/\{المشرف\}/g,p.supervisor||"—")
+    .replace(/\{نقطة التجمع\}/g,p.point||"—")
+    .replace(/\{الرحلة\}/g,tripName(p.tripId)||"—");
+}
+function sendPage(ch){
+  var ps=visiblePilgrims();
+  var sups=countBy(ps,function(p){return p.supervisor;}).map(function(d){return d.label;});
+  var tpls=templatesFor(state.templates,ch);
+  return pageTitle("إرسال "+CH[ch].label)
+    +'<div class="card" style="padding:18px 20px">'
+    +'<label>قالب الرسالة</label><select id="msgTemplate" onchange="pickTemplate()">'
+    +'<option value="">— اكتب رسالة بنفسك تحت —</option>'
+    +tpls.map(function(t){return '<option value="'+t.id+'">'+esc(t.name)+"</option>";}).join("")
+    +'</select><label>نص الرسالة</label><textarea id="msgBody" rows="4" oninput="smsCounter()" placeholder="اكتب الرسالة، وتقدر تستخدم {الاسم} {المخيم} {الحافلة} {المشرف} {نقطة التجمع} {الرحلة}"></textarea>'
+    +(ch==="sms"?'<div id="smsCount" style="color:#5b7a6a;font-size:13.5px;margin-top:5px"></div>':"")
+    +'<label>الفئة</label><select id="msgAudience">'
+    +'<option value="all">كل الحجاج</option><option value="men">الرجال</option><option value="women">النساء</option>'
+    +'<option value="noBus">بدون حافلة</option><option value="noMina">بدون سكن منى</option><option value="noArafa">بدون سكن عرفة</option>'
+    +sups.map(function(s){return '<option value="sup:'+esc(s)+'">حجاج المشرف: '+esc(s)+"</option>";}).join("")
+    +'</select><div class="row" style="display:flex;gap:10px;margin-top:18px">'
+    +'<button class="btn-save" style="flex:1" onclick="prepareMessages(\''+ch+'\')">تجهيز الرسائل</button></div>'
+    +'<p style="color:#5b7a6a;font-size:13.5px">'
+    +(ch==="sms"
+      ?"التطبيق بيجهز الرسالة لكل حاج ببياناته ويسجلها في «متابعة التنبيهات»، والإرسال الفعلي من موبايلك بتطبيق الرسائل أو من بوابة رسائل نصية — دوس «رسالة نصية» قدام الحاج هتفتح تطبيق الرسائل على رقمه والنص جاهز."
+      :"التطبيق بيجهز الرسالة لكل حاج ببياناته ويسجلها في سجل رسائل الحاج، وانت تبعت بنفسك — دوس «واتساب» قدام الحاج هيفتح واتساب على رقمه والرسالة جاهزة.")
+    +'</p></div><div id="msgOut"></div>';
+}
+PAGES.smsSend=function(){ return sendPage("sms"); };
+PAGES.waSend=function(){ return sendPage("whatsapp"); };
+function pickTemplate(){
+  var t=byId(state.templates,document.getElementById("msgTemplate").value);
+  if(t) document.getElementById("msgBody").value=t.body;
+  smsCounter();
+}
+function smsCounter(){
+  var el=document.getElementById("smsCount"); if(!el) return;
+  var info=smsInfo(document.getElementById("msgBody").value);
+  el.textContent = info.chars===0 ? "" :
+    "عدد الحروف: "+info.chars+" — عدد الرسائل النصية: "+info.parts
+    +(info.unicode?" (رسالة عربي، الحد "+info.limit+" حرف للرسالة)":" (الحد "+info.limit+" حرف للرسالة)");
+}
+function audienceList(aud){
+  var ps=visiblePilgrims();
+  if(aud==="all") return ps;
+  if(aud==="sup"||aud.indexOf("sup:")===0) return ps.filter(function(p){return p.supervisor===aud.slice(4);});
+  return reportFilter(ps,aud);
+}
+function prepareMessages(ch){
+  var body=document.getElementById("msgBody").value.trim();
+  if(!body){ toast("اكتب نص الرسالة أو اختر قالب الأول."); return; }
+  var t=byId(state.templates,document.getElementById("msgTemplate").value);
+  var list=audienceList(document.getElementById("msgAudience").value);
+  document.getElementById("msgOut").innerHTML =
+    '<div class="group-title">رسائل جاهزة — '+list.length+" حاج</div>"
+    +(list.length?list.map(function(p){
+        var msg=fillTemplate(body,p);
+        var num=normDigits(p.mobile);
+        var info=smsInfo(msg);
+        return '<div class="ann-item"><div><b>'+esc(p.name)+"</b> — "+esc(p.mobile)
+          +'<div style="margin-top:5px">'+esc(msg)+"</div>"
+          +(ch==="sms"?'<div class="date">عدد الحروف: '+info.chars+" — "+info.parts+" رسالة نصية</div>":"")
+          +'</div><div class="actions">'
+          +'<button class="b-view" onclick="copyMsg(this)" data-msg="'+esc(msg)+'">نسخ</button>'
+          +(p.mobile&&ch==="whatsapp"?'<a href="https://wa.me/'+num+"?text="+encodeURIComponent(msg)+'" target="_blank" rel="noopener"><button class="b-edit">واتساب</button></a>':"")
+          +(p.mobile&&ch==="sms"?'<a href="sms:'+num+"?&body="+encodeURIComponent(msg)+'"><button class="b-edit">رسالة نصية</button></a>':"")
+          +'<button class="b-edit" onclick="logMsg(this,\''+p.id+"','"+ch+"','"+(t?t.id:"")+'\')" data-msg="'+esc(msg)+'">تسجيل إرسال</button>'
+          +"</div></div>";
+      }).join(""):'<div class="card"><div class="empty">مفيش حجاج في الفئة دي.</div></div>');
+}
+function copyMsg(btn){
+  var msg=btn.getAttribute("data-msg");
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(function(){toast("اتنسخت الرسالة.");});
+  else toast("انسخ الرسالة يدويًا من النص الظاهر.");
+}
+function logMsg(btn,pilgrimId,ch,templateId){
+  var p=byId(state.pilgrims,pilgrimId), t=byId(state.templates,templateId);
+  state.msgLog.push({id:uid(),channel:ch,pilgrimId:pilgrimId,pilgrimName:p?p.name:"",template:t?t.name:"",
+    body:btn.getAttribute("data-msg")||"",date:today(),by:session?session.name:""});
+  save(); toast("اتسجلت في سجل "+CH[ch].label+".");
+}
+function logTable(list){
+  return tableHTML(["م","الحاج","القالب","الرسالة","التاريخ","بواسطة"],
+    list.slice().reverse().map(function(m,i){
+      return "<tr><td>"+(i+1)+"</td><td class='name'>"+esc(m.pilgrimName)+"</td><td>"+esc(m.template)
+        +"</td><td style='text-align:right'>"+esc(m.body)+"</td><td>"+esc(m.date)+"</td><td>"+esc(m.by)+"</td></tr>";
+    }),"لسه مفيش رسائل متسجلة.");
+}
+PAGES.smsLog=function(){
+  return pageTitle("متابعة التنبيهات — سجل الرسائل النصية")
+    +'<div class="toolbar no-print"><button class="btn-alt" onclick="exportMsgLog(\'sms\')">📊 تصدير Excel</button></div>'
+    +logTable(logFor(state.msgLog,"sms"));
+};
+var msgSearch={sms:"",whatsapp:""}, msgSel={sms:"",whatsapp:""};
+function pilgrimMsgsPage(ch){
+  var q=normDigits(msgSearch[ch]), qRaw=msgSearch[ch].trim();
+  var matches = qRaw ? visiblePilgrims().filter(function(p){
+      return p.name.indexOf(qRaw)!==-1 || (q && normDigits(p.idNumber).indexOf(q)!==-1);
+    }) : [];
+  var sel = msgSel[ch] ? byId(state.pilgrims,msgSel[ch]) : null;
+  var entries = sel ? logFor(state.msgLog,ch).filter(function(m){ return m.pilgrimId===sel.id; }) : [];
+  return pageTitle("رسائل الحاج — "+CH[ch].label)
+    +'<div class="card" style="padding:18px 20px"><label>ابحث عن الحاج بالاسم أو رقم الهوية</label>'
+    +'<div style="display:flex;gap:10px"><input id="pmQ" value="'+esc(msgSearch[ch])+'" placeholder="اسم الحاج أو رقم الهوية" style="flex:1">'
+    +'<button class="btn-save" onclick="searchPilgrimMsgs(\''+ch+'\')">بحث</button></div>'
+    +(qRaw?(matches.length?'<div style="margin-top:14px">'+matches.map(function(p){
+        var n=logFor(state.msgLog,ch).filter(function(m){return m.pilgrimId===p.id;}).length;
+        return '<button class="btn-alt" style="margin:3px" onclick="selPilgrimMsgs(\''+ch+"','"+p.id+'\')">'
+          +esc(p.name)+" — "+esc(p.idNumber||"")+" ("+n+" رسالة)</button>";
+      }).join("")+"</div>":'<p style="color:#5b7a6a">مفيش حاج بالاسم أو الرقم ده.</p>'):"")
+    +"</div>"
+    +(sel?'<div class="group-title">رسائل '+esc(sel.name)+" — "+CH[ch].label+"</div>"
+      +'<div class="toolbar no-print"><button class="btn-alt" onclick="exportPilgrimMsgs(\''+ch+"','"+sel.id+'\')">📊 تصدير Excel</button></div>'
+      +logTable(entries):"");
+}
+PAGES.smsPilgrim=function(){ return pilgrimMsgsPage("sms"); };
+PAGES.waPilgrim=function(){ return pilgrimMsgsPage("whatsapp"); };
+function searchPilgrimMsgs(ch){ msgSearch[ch]=document.getElementById("pmQ").value; msgSel[ch]=""; renderPage(); }
+function selPilgrimMsgs(ch,id){ msgSel[ch]=id; renderPage(); }
+function exportMsgLog(ch){
+  exportCSV("سجل-"+CH[ch].label,["م","الحاج","القالب","الرسالة","التاريخ","بواسطة"],
+    logFor(state.msgLog,ch).map(function(m,i){return [i+1,m.pilgrimName,m.template,m.body,m.date,m.by];}));
+}
+function exportPilgrimMsgs(ch,pilgrimId){
+  var p=byId(state.pilgrims,pilgrimId);
+  exportCSV("رسائل-"+(p?p.name:"حاج")+"-"+CH[ch].label,["م","الحاج","القالب","الرسالة","التاريخ","بواسطة"],
+    logFor(state.msgLog,ch).filter(function(m){return m.pilgrimId===pilgrimId;})
+      .map(function(m,i){return [i+1,m.pilgrimName,m.template,m.body,m.date,m.by];}));
+}
+
+/* ---------- services ---------- */
+PAGES.pilgrimNotes=function(){
+  return pageTitle("ملاحظات الحجاج")
+    +'<div class="toolbar no-print"><button class="btn-add" onclick="addPilgrimNote()">➕ تسجيل ملاحظة</button>'
+    +'<button class="btn-alt" onclick="manageNoteTypes()">أنواع الملاحظات</button></div>'
+    +tableHTML(["م","الحاج","النوع","الملاحظة","التاريخ","الحالة","إجراءات"],
+      state.pilgrimNotes.slice().reverse().map(function(n,i){
+        return "<tr><td>"+(i+1)+"</td><td class='name'>"+esc(n.pilgrimName)+"</td><td>"+esc(n.type)
+          +"</td><td style='text-align:right'>"+esc(n.body)+"</td><td>"+esc(n.date)+"</td><td>"
+          +'<span class="badge'+(n.done?"":" warn")+'">'+(n.done?"منتهية":"مفتوحة")+"</span></td>"
+          +'<td><div class="actions"><button class="b-edit" onclick="toggleNote(\''+n.id+'\')">'+(n.done?"فتح":"إنهاء")+"</button>"
+          +'<button class="b-del" onclick="delNote(\''+n.id+'\')">حذف</button></div></td></tr>';
+      }),"لسه مفيش ملاحظات.");
+};
+function addPilgrimNote(){
+  formDialog("تسجيل ملاحظة على حاج",[
+    {k:"pilgrimId",label:"الحاج",type:"select",required:true,
+      options:visiblePilgrims().map(function(p){return {v:p.id,t:p.name+" — "+p.idNumber};})},
+    {k:"type",label:"نوع الملاحظة",type:"select",options:state.noteTypes},
+    {k:"body",label:"الملاحظة",type:"textarea",required:true}],{},
+    function(out){
+      var p=byId(state.pilgrims,out.pilgrimId);
+      out.id=uid(); out.pilgrimName=p?p.name:""; out.date=today(); out.done=false;
+      state.pilgrimNotes.push(out); save(); closeDialog(); renderPage(); toast("اتسجلت الملاحظة.");
+    });
+}
+function manageNoteTypes(){
+  openDialog("<h2>أنواع الملاحظات</h2>"
+    +state.noteTypes.map(function(t,i){
+        return '<div class="ann-item"><div>'+esc(t)+'</div><button class="b-del" onclick="delNoteType('+i+')">حذف</button></div>';
+      }).join("")
+    +'<label>نوع جديد</label><input id="newNoteType">'
+    +'<div class="row"><button class="btn-save" onclick="addNoteType()">إضافة</button>'
+    +'<button class="btn-cancel" onclick="closeDialog()">رجوع</button></div>');
+}
+function addNoteType(){
+  var v=document.getElementById("newNoteType").value.trim();
+  if(v && state.noteTypes.indexOf(v)===-1){ state.noteTypes.push(v); save(); }
+  manageNoteTypes(); renderPage();
+}
+function delNoteType(i){ state.noteTypes.splice(i,1); save(); manageNoteTypes(); }
+function toggleNote(id){ var n=byId(state.pilgrimNotes,id); if(n){n.done=!n.done;save();renderPage();} }
+function delNote(id){
+  confirmDialog("حذف ملاحظة","متأكد إنك عاوز تحذف الملاحظة دي؟","أيوه، احذف",function(){
+    state.pilgrimNotes=state.pilgrimNotes.filter(function(n){return n.id!==id;}); save(); renderPage(); toast("اتحذفت.");
+  });
+}
+PAGES.bags=function(){
+  return pageTitle("الشنط ومواقع الشنط")
+    +'<div class="toolbar no-print"><button class="btn-add" onclick="addBag()">➕ تسجيل شنطة</button>'
+    +'<button class="btn-alt" onclick="manageBagLocations()">مواقع الشنط</button>'
+    +'<button class="btn-alt" onclick="exportBags()">📊 تصدير Excel</button></div>'
+    +searchToolbar()
+    +tableHTML(["م","رقم الشنطة","الحاج","الموقع","الحالة","ملاحظات","إجراءات"],
+      state.bags.filter(function(b){
+        return !searchText || b.number.indexOf(searchText)!==-1 || (b.pilgrimName||"").indexOf(searchText)!==-1;
+      }).map(function(b,i){
+        return "<tr><td>"+(i+1)+"</td><td class='name'>"+esc(b.number)+"</td><td>"+esc(b.pilgrimName)
+          +"</td><td>"+esc(b.location)+"</td><td><span class='badge"+(b.status==="مفقودة"?" bad":b.status==="تم التسليم"?"":" warn")
+          +"'>"+esc(b.status)+"</span></td><td>"+esc(b.notes)+"</td>"
+          +'<td><div class="actions"><button class="b-edit" onclick="editBag(\''+b.id+'\')">تعديل</button>'
+          +'<button class="b-del" onclick="delBag(\''+b.id+'\')">حذف</button></div></td></tr>';
+      }),"لسه مفيش شنط مسجلة.");
+};
+function bagFields(){
+  return [{k:"number",label:"رقم الشنطة",required:true},
+    {k:"pilgrimId",label:"الحاج",type:"select",required:true,
+      options:visiblePilgrims().map(function(p){return {v:p.id,t:p.name+" — "+p.idNumber};})},
+    {k:"location",label:"موقع الشنطة",type:"select",options:state.bagLocations},
+    {k:"status",label:"الحالة",type:"select",options:["في المخزن","في الطريق","تم التسليم","مفقودة"]},
+    {k:"notes",label:"ملاحظات"}];
+}
+function addBag(){
+  formDialog("تسجيل شنطة",bagFields(),{status:"في المخزن"},function(out){
+    if(state.bags.some(function(b){return b.number===out.number;})){ toast("رقم الشنطة ده مسجل قبل كده."); return; }
+    var p=byId(state.pilgrims,out.pilgrimId);
+    out.id=uid(); out.pilgrimName=p?p.name:"";
+    state.bags.push(out); save(); closeDialog(); renderPage(); toast("اتسجلت الشنطة.");
+  });
+}
+function editBag(id){
+  var b=byId(state.bags,id); if(!b) return;
+  formDialog("تعديل شنطة",bagFields(),b,function(out){
+    var p=byId(state.pilgrims,out.pilgrimId);
+    Object.assign(b,out); b.pilgrimName=p?p.name:b.pilgrimName;
+    save(); closeDialog(); renderPage(); toast("اتحفظ التعديل.");
+  });
+}
+function delBag(id){
+  confirmDialog("حذف شنطة","متأكد إنك عاوز تحذف تسجيل الشنطة دي؟","أيوه، احذف",function(){
+    state.bags=state.bags.filter(function(b){return b.id!==id;}); save(); renderPage(); toast("اتحذفت.");
+  });
+}
+function manageBagLocations(){
+  openDialog("<h2>مواقع الشنط</h2>"
+    +state.bagLocations.map(function(t,i){
+        return '<div class="ann-item"><div>'+esc(t)+'</div><button class="b-del" onclick="delBagLocation('+i+')">حذف</button></div>';
+      }).join("")
+    +'<label>موقع جديد</label><input id="newBagLoc" placeholder="مثال: مخزن منى — رف 3">'
+    +'<div class="row"><button class="btn-save" onclick="addBagLocation()">إضافة</button>'
+    +'<button class="btn-cancel" onclick="closeDialog()">رجوع</button></div>');
+}
+function addBagLocation(){
+  var v=document.getElementById("newBagLoc").value.trim();
+  if(v && state.bagLocations.indexOf(v)===-1){ state.bagLocations.push(v); save(); }
+  manageBagLocations();
+}
+function delBagLocation(i){ state.bagLocations.splice(i,1); save(); manageBagLocations(); }
+function exportBags(){
+  exportCSV("الشنط",["م","رقم الشنطة","الحاج","الموقع","الحالة","ملاحظات"],
+    state.bags.map(function(b,i){return [i+1,b.number,b.pilgrimName,b.location,b.status,b.notes];}));
+}
+PAGES.surveys=function(){
+  return pageTitle("الاستبانات")
+    +'<div class="toolbar no-print"><button class="btn-add" onclick="addSurvey()">➕ إنشاء استبانة</button></div>'
+    +tableHTML(["م","الاستبانة","عدد الأسئلة","عدد الإجابات","الحالة","إجراءات"],
+      state.surveys.map(function(s,i){
+        return "<tr><td>"+(i+1)+"</td><td class='name'>"+esc(s.title)+"</td><td>"+s.questions.length
+          +"</td><td>"+s.answers.length+"</td><td><span class='badge"+(s.open?"":" warn")+"'>"+(s.open?"مفتوحة":"مقفولة")+"</span></td>"
+          +'<td><div class="actions"><button class="b-view" onclick="viewSurveyAnswers(\''+s.id+'\')">الإجابات</button>'
+          +'<button class="b-edit" onclick="toggleSurvey(\''+s.id+'\')">'+(s.open?"قفل":"فتح")+"</button>"
+          +'<button class="b-del" onclick="delSurvey(\''+s.id+'\')">حذف</button></div></td></tr>';
+      }),"لسه مفيش استبانات. الاستبانة المفتوحة بتظهر للحاج في صفحته.");
+};
+function addSurvey(){
+  formDialog("إنشاء استبانة",[
+    {k:"title",label:"عنوان الاستبانة",required:true},
+    {k:"questions",label:"الأسئلة — كل سؤال في سطر",type:"textarea",required:true}],{},
+    function(out){
+      var qs=out.questions.split("\n").map(function(q){return q.trim();}).filter(Boolean);
+      if(!qs.length){ toast("اكتب سؤال واحد على الأقل."); return; }
+      state.surveys.push({id:uid(),title:out.title,questions:qs,answers:[],open:true});
+      save(); closeDialog(); renderPage(); toast("اتعملت الاستبانة وظهرت للحجاج.");
+    });
+}
+function toggleSurvey(id){ var s=byId(state.surveys,id); if(s){s.open=!s.open;save();renderPage();} }
+function delSurvey(id){
+  confirmDialog("حذف استبانة","متأكد إنك عاوز تحذف الاستبانة وإجاباتها؟","أيوه، احذف",function(){
+    state.surveys=state.surveys.filter(function(s){return s.id!==id;}); save(); renderPage(); toast("اتحذفت.");
+  });
+}
+function viewSurveyAnswers(id){
+  var s=byId(state.surveys,id); if(!s) return;
+  openDialog("<h2>إجابات: "+esc(s.title)+"</h2>"
+    +(s.answers.length?s.answers.map(function(a){
+        return '<div class="ann-item"><div><b>'+esc(a.pilgrimName)+"</b> — "+esc(a.date)
+          +s.questions.map(function(q,i){return "<div>"+esc(q)+" <b>"+esc(a.answers[i]||"—")+"</b></div>";}).join("")
+          +"</div></div>";
+      }).join(""):"<p>لسه مفيش إجابات.</p>")
+    +'<div class="row"><button class="btn-cancel" onclick="closeDialog()">رجوع</button></div>',true);
+}
+
+/* ---------- tawfeej ---------- */
+PAGES.tawfeejTimes=function(){
+  return pageTitle("مواعيد التفويج")
+    +'<div class="toolbar no-print"><button class="btn-add" onclick="addTawfeej()">➕ إضافة موعد تفويج</button>'
+    +'<button class="btn-alt" onclick="window.print()">🖨️ طباعة</button></div>'
+    +tableHTML(["م","المرحلة","التاريخ","الوقت","المجموعة / الحافلة","الحالة","ملاحظات","إجراءات"],
+      state.tawfeej.map(function(t,i){
+        return "<tr><td>"+(i+1)+"</td><td class='name'>"+esc(t.stage)+"</td><td>"+esc(t.date)+"</td><td>"+esc(t.time)
+          +"</td><td>"+esc(t.group)+"</td><td><span class='badge"+(t.status==="تم"?"":t.status==="جاري"?" gold":" warn")
+          +"'>"+esc(t.status)+"</span></td><td>"+esc(t.notes)+"</td>"
+          +'<td><div class="actions"><button class="b-edit" onclick="editTawfeej(\''+t.id+'\')">تعديل</button>'
+          +'<button class="b-del" onclick="delTawfeej(\''+t.id+'\')">حذف</button></div></td></tr>';
+      }),"لسه مفيش مواعيد تفويج. المواعيد بتظهر للحاج في صفحته.");
+};
+function tawfeejFields(){
+  return [{k:"stage",label:"المرحلة",required:true,ph:"مثال: منى إلى عرفات"},
+    {k:"date",label:"التاريخ",type:"date"},{k:"time",label:"الوقت",type:"time"},
+    {k:"group",label:"المجموعة / الحافلة"},
+    {k:"status",label:"الحالة",type:"select",options:["مجدول","جاري","تم","مؤجل"]},
+    {k:"notes",label:"ملاحظات"}];
+}
+function addTawfeej(){
+  formDialog("إضافة موعد تفويج",tawfeejFields(),{status:"مجدول"},function(out){
+    out.id=uid(); state.tawfeej.push(out); save(); closeDialog(); renderPage(); toast("اتسجل موعد التفويج.");
+  });
+}
+function editTawfeej(id){
+  var t=byId(state.tawfeej,id); if(!t) return;
+  formDialog("تعديل موعد تفويج",tawfeejFields(),t,function(out){
+    Object.assign(t,out); save(); closeDialog(); renderPage(); toast("اتحفظ التعديل.");
+  });
+}
+function delTawfeej(id){
+  confirmDialog("حذف موعد","متأكد إنك عاوز تحذف موعد التفويج ده؟","أيوه، احذف",function(){
+    state.tawfeej=state.tawfeej.filter(function(t){return t.id!==id;}); save(); renderPage(); toast("اتحذف.");
+  });
+}
+PAGES.lost=function(){
+  return pageTitle("الحجاج التائهون")
+    +'<div class="toolbar no-print"><button class="btn-add" onclick="addLost()">➕ تسجيل حالة تائه</button></div>'
+    +tableHTML(["م","الحاج","الجوال","آخر موقع","الحالة","ملاحظات","التاريخ","إجراءات"],
+      state.lost.slice().reverse().map(function(l,i){
+        return "<tr><td>"+(i+1)+"</td><td class='name'>"+esc(l.pilgrimName)+"</td><td>"+esc(l.mobile)
+          +"</td><td>"+esc(l.lastLocation)+"</td><td><span class='badge"+(l.status==="تم العثور عليه"?"":" bad")
+          +"'>"+esc(l.status)+"</span></td><td>"+esc(l.notes)+"</td><td>"+esc(l.date)+"</td>"
+          +'<td><div class="actions">'
+          +(l.status!=="تم العثور عليه"?'<button class="b-edit" onclick="closeLost(\''+l.id+'\')">تم العثور عليه</button>':"")
+          +'<button class="b-del" onclick="delLost(\''+l.id+'\')">حذف</button></div></td></tr>';
+      }),"مفيش حالات تائهين. الحمد لله.");
+};
+function addLost(){
+  formDialog("تسجيل حالة حاج تائه",[
+    {k:"pilgrimId",label:"الحاج",type:"select",required:true,
+      options:visiblePilgrims().map(function(p){return {v:p.id,t:p.name+" — "+p.idNumber};})},
+    {k:"lastLocation",label:"آخر موقع معروف",required:true},
+    {k:"notes",label:"ملاحظات",type:"textarea"}],{},
+    function(out){
+      var p=byId(state.pilgrims,out.pilgrimId);
+      out.id=uid(); out.pilgrimName=p?p.name:""; out.mobile=p?p.mobile:"";
+      out.status="مفقود"; out.date=today();
+      state.lost.push(out); save(); closeDialog(); renderPage(); toast("اتسجلت الحالة.");
+    });
+}
+function closeLost(id){ var l=byId(state.lost,id); if(l){l.status="تم العثور عليه";save();renderPage();toast("الحمد لله، اتقفلت الحالة.");} }
+function delLost(id){
+  confirmDialog("حذف حالة","متأكد إنك عاوز تحذف الحالة دي؟","أيوه، احذف",function(){
+    state.lost=state.lost.filter(function(l){return l.id!==id;}); save(); renderPage(); toast("اتحذفت.");
+  });
+}
+
+/* ---------- settings ---------- */
+PAGES.company=function(){
+  return pageTitle("إعدادات الشركة")
+    +'<div class="card" style="padding:18px 20px;max-width:560px">'
+    +'<label>اسم الشركة</label><input id="coName" value="'+esc(state.company.name)+'">'
+    +'<label>النشاط</label><input id="coSub" value="'+esc(state.company.sub)+'">'
+    +'<label>الموسم</label><input id="coSeason" value="'+esc(state.company.season)+'">'
+    +'<div class="row" style="display:flex;gap:10px;margin-top:18px"><button class="btn-save" style="flex:1" onclick="saveCompany()">حفظ</button></div></div>';
+};
+function saveCompany(){
+  state.company.name=document.getElementById("coName").value.trim()||state.company.name;
+  state.company.sub=document.getElementById("coSub").value.trim();
+  state.company.season=document.getElementById("coSeason").value.trim();
+  save(); renderApp(); toast("اتحفظت إعدادات الشركة.");
+}
+PAGES.employees=function(){
+  if(session.role!=="أدمن")
+    return pageTitle("الموظفون والمستخدمون")+'<div class="card"><div class="empty">الشاشة دي للأدمن بس.</div></div>';
+  return pageTitle("الموظفون والمستخدمون")
+    +'<div class="toolbar no-print"><button class="btn-add" onclick="addEmployee()">➕ إضافة موظف</button></div>'
+    +tableHTML(["م","الاسم","البريد الإلكتروني","الدور","إجراءات"],
+      state.employees.map(function(e,i){
+        return "<tr><td>"+(i+1)+"</td><td class='name'>"+esc(e.name)+"</td><td>"+esc(e.email)
+          +"</td><td><span class='badge"+(e.role==="أدمن"?" gold":"")+"'>"+esc(e.role)+"</span></td>"
+          +'<td><div class="actions"><button class="b-del" onclick="delEmployee(\''+e.id+'\')">حذف</button></div></td></tr>';
+      }),"لسه مفيش موظفين. الأدمن الرئيسي: "+state.admin.email)
+    +'<p style="color:#5b7a6a">المشرف بيدخل ببريده وكلمة مروره وبيشوف حجاجه بس (اللي اسم المشرف عليهم نفس اسمه هنا).</p>';
+};
+function addEmployee(){
+  formDialog("إضافة موظف",[
+    {k:"name",label:"اسم الموظف",required:true},{k:"email",label:"البريد الإلكتروني",required:true},
+    {k:"pass",label:"كلمة المرور",required:true},
+    {k:"role",label:"الدور",type:"select",options:["موظف","مشرف","أدمن"]}],{role:"موظف"},
+    function(out){
+      out.email=out.email.toLowerCase();
+      if(out.email===String(state.admin.email).toLowerCase()
+        || state.employees.some(function(e){return String(e.email).toLowerCase()===out.email;})){
+        toast("البريد ده مستخدم قبل كده."); return;
+      }
+      out.id=uid(); state.employees.push(out); save(); closeDialog(); renderPage(); toast("اتضاف الموظف.");
+    });
+}
+function delEmployee(id){
+  var e=byId(state.employees,id); if(!e) return;
+  confirmDialog("حذف موظف","متأكد إنك عاوز تحذف الموظف «"+esc(e.name)+"»؟","أيوه، احذف",function(){
+    state.employees=state.employees.filter(function(x){return x.id!==id;}); save(); renderPage(); toast("اتحذف الموظف.");
+  });
+}
+PAGES.password=function(){
+  return pageTitle("تغيير كلمة المرور")
+    +'<div class="card" style="padding:18px 20px;max-width:480px">'
+    +'<label>كلمة المرور الحالية</label><input id="pwCur" type="password">'
+    +'<label>كلمة المرور الجديدة</label><input id="pwNew" type="password">'
+    +'<label>تأكيد كلمة المرور الجديدة</label><input id="pwNew2" type="password">'
+    +'<div class="err" id="pwErr"></div>'
+    +'<div class="row" style="display:flex;gap:10px;margin-top:18px"><button class="btn-save" style="flex:1" onclick="changePassword()">تغيير</button></div></div>';
+};
+function changePassword(){
+  var cur=document.getElementById("pwCur").value, nw=document.getElementById("pwNew").value,
+      nw2=document.getElementById("pwNew2").value, err=document.getElementById("pwErr");
+  function fail(m){ err.textContent=m; err.style.display="block"; }
+  var isAdminMain = session.email===String(state.admin.email).toLowerCase();
+  var emp = state.employees.find(function(e){return String(e.email).toLowerCase()===session.email;});
+  var current = isAdminMain?state.admin.pass:(emp?emp.pass:null);
+  if(cur!==current) return fail("كلمة المرور الحالية مش صح.");
+  if(nw.length<4) return fail("كلمة المرور الجديدة قصيرة، خليها 4 حروف على الأقل.");
+  if(nw!==nw2) return fail("تأكيد كلمة المرور مش مطابق.");
+  if(isAdminMain) state.admin.pass=nw; else if(emp) emp.pass=nw;
+  save(); toast("اتغيرت كلمة المرور."); renderPage();
+}
+PAGES.backup=function(){
+  return pageTitle("النسخة الاحتياطية")
+    +'<div class="card" style="padding:20px;max-width:560px">'
+    +'<p>خد نسخة احتياطية من كل البيانات واحفظها عندك، وتقدر ترجعها في أي وقت بالاستيراد.</p>'
+    +'<div class="toolbar"><button class="btn-add" onclick="exportBackup()">💾 تصدير نسخة احتياطية</button>'
+    +(session.role==="أدمن"?'<button class="btn-alt" onclick="importBackup()">📥 استيراد نسخة</button>':"")
+    +"</div>"
+    +(session.role!=="أدمن"?'<p style="color:#5b7a6a">الاستيراد للأدمن بس.</p>':"")
+    +"</div>";
+};
+function exportBackup(){
+  download("نسخة-احتياطية-درة-مشارق-"+today().replace(/\//g,"-")+".json",
+    JSON.stringify(state,null,2),"application/json");
+  toast("اتحفظت النسخة الاحتياطية.");
+}
+function importBackup(){
+  pickFile(".json,application/json",function(f){ readFile(f,function(text){
+    var d; try{ d=JSON.parse(text); }catch(e){ toast("الملف ده مش نسخة احتياطية سليمة."); return; }
+    if(!d||typeof d!=="object"||!Array.isArray(d.pilgrims)){ toast("الملف ده مش نسخة احتياطية سليمة."); return; }
+    confirmDialog("استيراد نسخة احتياطية",
+      "النسخة فيها "+d.pilgrims.length+" حاج و"+(d.employees||[]).length+" موظف و"+(d.announcements||[]).length
+      +" إعلان. الاستيراد هيبدل البيانات الحالية كلها. تكمل؟","أيوه، استورد",function(){
+        state=migrate(d); save(); renderApp(); toast("اتستوردت النسخة الاحتياطية.");
+      });
+  }); });
+}
+
+/* ---------- hajj page ---------- */
+function renderHajj(){
+  var p=byId(state.pilgrims,session.pilgrimId);
+  if(!p||p.deleted){ session=null; sessionStorage.removeItem(SESSION_KEY); return renderLogin("بياناتك مش موجودة، كلم الشركة."); }
+  function row(k,v){ return '<div class="info-row"><span class="k">'+k+'</span><span class="v">'+esc(v||"—")+"</span></div>"; }
+  var openSurveys=state.surveys.filter(function(s){
+    return s.open && !s.answers.some(function(a){return a.pilgrimId===p.id;});
+  });
+  document.getElementById("app").innerHTML =
+    '<div class="hajj-wrap"><div class="hajj-card">'
+    +'<div class="hajj-head"><div class="hello">أهلًا بك في '+esc(state.company.name)+"</div>"
+    +"<h1>"+esc(p.name)+"</h1>"
+    +'<div style="color:#dcefe4;font-size:14px;margin-top:4px">'+esc(state.company.sub)+" — موسم "+esc(state.company.season)+"</div></div>"
+    +'<div class="hajj-body">'
+    +row("رقم الحجز",p.bookingNo)+row("نوع الحجز",p.bookingType)+row("الحالة",p.status)
+    +row("المدينة",p.city)+row("نقطة التجمع",p.point)
+    +row("مخيم منى",campName(state.minaCamps,p.minaCampId))
+    +row("مخيم عرفة",campName(state.arafaCamps,p.arafaCampId))
+    +row("الحافلة",busName(p.busId))+row("الرحلة",tripName(p.tripId))
+    +row("المشرف",p.supervisor)+row("المرشد",p.guide)
+    +(p.notes?row("ملاحظات",p.notes):"")
+    +(state.tawfeej.length?'<div class="hajj-ann"><h2>🚶 مواعيد التفويج</h2>'
+      +state.tawfeej.map(function(t){
+          return '<div class="ann-item"><div><b>'+esc(t.stage)+"</b><div>"
+            +esc(t.date)+" "+esc(t.time)+(t.group?" — "+esc(t.group):"")
+            +'</div><div class="date">'+esc(t.status)+(t.notes?" — "+esc(t.notes):"")+"</div></div></div>";
+        }).join("")+"</div>":"")
+    +'<div class="hajj-ann"><h2>📢 إعلانات الشركة</h2>'
+    +(state.announcements.length?state.announcements.slice().reverse().map(function(a){
+        return '<div class="ann-item"><div><b>'+esc(a.title)+"</b><div>"+esc(a.body)
+          +'</div><div class="date">'+esc(a.date)+"</div></div></div>";
+      }).join(""):'<p style="color:#5b7a6a">مفيش إعلانات حاليًا.</p>')
+    +"</div>"
+    +(openSurveys.length?'<div class="hajj-ann"><h2>📝 استبانات</h2>'
+      +openSurveys.map(function(s){
+          return '<div class="ann-item"><div><b>'+esc(s.title)+"</b></div>"
+            +'<button class="b-edit" onclick="answerSurvey(\''+s.id+'\')">إجابة</button></div>';
+        }).join("")+"</div>":"")
+    +'<button class="btn-gold" onclick="logout()">تسجيل خروج</button>'
+    +'</div></div><div style="text-align:center;color:#7a8a80;font-size:13px;margin-top:18px">برمجة / صابر حميده</div></div>';
+}
+function answerSurvey(id){
+  var s=byId(state.surveys,id); if(!s) return;
+  openDialog("<h2>"+esc(s.title)+"</h2>"
+    +s.questions.map(function(q,i){
+        return "<label>"+esc(q)+'</label><input id="sv_'+i+'">';
+      }).join("")
+    +'<div class="row"><button class="btn-save" id="svSave">إرسال الإجابات</button>'
+    +'<button class="btn-cancel" onclick="closeDialog()">رجوع</button></div>');
+  document.getElementById("svSave").onclick=function(){
+    var p=byId(state.pilgrims,session.pilgrimId);
+    var answers=s.questions.map(function(q,i){ return document.getElementById("sv_"+i).value.trim(); });
+    s.answers.push({pilgrimId:p.id,pilgrimName:p.name,answers:answers,date:today()});
+    save(); closeDialog(); renderHajj(); toast("شكرًا، وصلت إجاباتك.");
+  };
+}
+
+
+/* ---------- التنقل بين الخانات بالأسهم ---------- */
+document.addEventListener("keydown", function(e){
+  if(["ArrowDown","ArrowUp","ArrowLeft","ArrowRight"].indexOf(e.key) === -1) return;
+  var el = document.activeElement;
+  if(!el || (el.tagName !== "INPUT" && el.tagName !== "SELECT")) return;
+  if(el.type === "checkbox" || el.type === "radio" || el.type === "file" || el.type === "hidden") return;
+  var scope = el.closest(".dialog") || el.closest("main") || document.body;
+  var fields = Array.prototype.filter.call(
+    scope.querySelectorAll("input, select"),
+    function(f){ return !f.disabled && f.type !== "hidden" && f.type !== "checkbox" && f.type !== "radio" && f.type !== "file" && f.offsetParent !== null; }
+  );
+  var i = fields.indexOf(el);
+  if(i === -1) return;
+  var next = (e.key === "ArrowDown" || e.key === "ArrowLeft");
+  var target = fields[next ? i + 1 : i - 1];
+  if(!target) return;
+  e.preventDefault();
+  target.focus();
+  if(target.tagName === "INPUT" && target.select) target.select();
+});
+
+/* ---------- init ---------- */
+if(session && session.type) renderApp(); else renderLogin();
+</script>
+</body>
+</html>
